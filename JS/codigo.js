@@ -167,7 +167,7 @@ async function cargarCategorias() {
 		mostrarMensaje("Error de conexión");
 	}
 }
-
+// Agregar Pelicula
 async function agregarPelicula() {
 	let categoria = document.querySelector("#slcCategoria").value;
 	let nombre = document.querySelector("#txtNombrePelicula").value;
