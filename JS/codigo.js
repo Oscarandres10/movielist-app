@@ -231,8 +231,8 @@ function navegar(evt) {
 	ocultarPaginas();
 
 	switch (paginaDestino) {
-		case "/":
-			document.querySelector("#page-home").style.display = "block";
+		case "/login":
+			document.querySelector("#page-login").style.display = "block";
 			break;
 
 		case "/registro":
@@ -262,7 +262,7 @@ function navegar(evt) {
 			break;
 
 		default:
-			document.querySelector("#page-login").style.display = "block";
+			document.querySelector("#page-home").style.display = "block";
 			break;
 	}
 }
