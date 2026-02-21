@@ -375,6 +375,9 @@ function logout() {
 	//Borramos los datos de la sesion
 	localStorage.removeItem("token");
 	localStorage.removeItem("usuario");
+	//La lista de pelicula la limpiamos y vaciamos el contoenedor de peliculas
+	peliculasGlobal = [];
+	document.querySelector("#contenedorPeliculas").innerHTML = "";
 	//Y nos vamos al loginn
 	ruteo.push("/login");
 }
