@@ -4,21 +4,32 @@
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<meta description="Tus Movies - Obligatorio 181371 y 353473" />
-		    <script type="module"src="https://cdn.jsdelivr.net/npm/@ionic/core/dist/ionic/ionic.esm.js" ></script><!-- Permito uso de ionbutton e ioncards -->
-    		<script nomodule src="https://cdn.jsdelivr.net/npm/@ionic/core/dist/ionic/ionic.js" ></script>
-    		<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@ionic/core/css/ionic.bundle.css" /> <!-- Hace que los <ion-*> tengan diseño tipo app movil -->
-    		<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
-			integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/><!-- Este link para Que el mapa se vea correctamente -->
-			<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
-			integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="crossorigin=""></script> <!-- Para crear Mapas interactivo -->
+		<script type="module" src="https://cdn.jsdelivr.net/npm/@ionic/core/dist/ionic/ionic.esm.js"></script>
+		<!-- Permito uso de ionbutton e ioncards -->
+		<script nomodule src="https://cdn.jsdelivr.net/npm/@ionic/core/dist/ionic/ionic.js"></script>
+		<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@ionic/core/css/ionic.bundle.css" />
+		<!-- Hace que los <ion-*> tengan diseño tipo app movil -->
+		<link
+			rel="stylesheet"
+			href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+			integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+			crossorigin=""
+		/>
+		<!-- Este link para Que el mapa se vea correctamente -->
+		<script
+			src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+			integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+			crossorigin=""
+		></script>
+		<!-- Para crear Mapas interactivo -->
 		<title>Tus Movies</title>
 	</head>
 	<body>
 		<ion-app>
 			<ion-router id="ruteo">
 				<ion-route url="/" component="page-home"></ion-route>
-				<ion-route url="/login" component="page-login"></ion-route> 
-				<ion-route url="/registro" component="page-registro"></ion-route> 
+				<ion-route url="/login" component="page-login"></ion-route>
+				<ion-route url="/registro" component="page-registro"></ion-route>
 				<!-- Recordatorio: una vez registrado, loguearse automaticamente -->
 				<ion-route url="/agregarPelicula" component="page-agregarPelicula"></ion-route>
 				<ion-route url="/pelicula" component="page-pelicula"></ion-route>
@@ -31,7 +42,7 @@
 			<ion-menu content-id="main-content" id="menu">
 				<ion-header>
 					<ion-toolbar>
-						<ion-title>Proyecto  MovieList</ion-title>
+						<ion-title>Proyecto MovieList</ion-title>
 					</ion-toolbar>
 				</ion-header>
 
@@ -74,7 +85,7 @@
 			</ion-menu>
 
 			<div class="ion-page" id="main-content"></div>
-			
+
 			<!-- MENU (HOME) -->
 			<ion-page class="ion-page" id="page-home">
 				<ion-header>
@@ -105,7 +116,6 @@
 				</ion-content>
 			</ion-page>
 
-			
 			<!-- REGISTRO -->
 			<ion-page class="ion-page" id="page-registro">
 				<ion-header>
@@ -130,17 +140,17 @@
 			<ion-page class="ion-page" id="page-agregarPelicula">
 				<ion-header>
 					<ion-toolbar>
-					<ion-buttons slot="start">
-						<ion-menu-button></ion-menu-button>
-					</ion-buttons>
-					<ion-title>Agregar Película</ion-title>
+						<ion-buttons slot="start">
+							<ion-menu-button></ion-menu-button>
+						</ion-buttons>
+						<ion-title>Agregar Película</ion-title>
 					</ion-toolbar>
 				</ion-header>
 
 				<ion-content class="ion-padding">
 					<ion-list>
 						<ion-item>
-							<ion-select label="Categoría"  id="slcCategoria"></ion-select>
+							<ion-select label="Categoría" id="slcCategoria"></ion-select>
 						</ion-item>
 						<ion-item>
 							<ion-input label="Nombre" id="txtNombrePelicula" type="text"></ion-input>
@@ -149,59 +159,55 @@
 							<ion-datetime id="txtFecha" presentation="date" max=""></ion-datetime>
 						</ion-item>
 						<ion-item>
-							<ion-textarea label="Comentario"  id="txtComentario"></ion-textarea>
+							<ion-textarea label="Comentario" id="txtComentario"></ion-textarea>
 						</ion-item>
 					</ion-list>
 					<!-- Botón -->
-					<ion-button  id="btnAgregarPelicula" class="ion-margin-top"> Guardar Película </ion-button>
+					<ion-button id="btnAgregarPelicula" class="ion-margin-top"> Guardar Película </ion-button>
 				</ion-content>
 			</ion-page>
 
-
 			<!-- PELICULA (LISTADO) -->
 			<ion-page class="ion-page" id="page-pelicula">
-			<ion-header>
-				<ion-toolbar>
-					<ion-buttons slot="start">
-						<ion-menu-button></ion-menu-button>
-					</ion-buttons>
-				<ion-title>Listado de Peliculas</ion-title>
-				</ion-toolbar>
-			</ion-header>
+				<ion-header>
+					<ion-toolbar>
+						<ion-buttons slot="start">
+							<ion-menu-button></ion-menu-button>
+						</ion-buttons>
+						<ion-title>Listado de Peliculas</ion-title>
+					</ion-toolbar>
+				</ion-header>
 
+				<ion-content class="ion-padding">
+					<!-- FILTRO  con IONIC, para seleccionar todas, ultima semana o mes-->
+					<ion-item>
+						<ion-select id="slcFiltro" label="Filtrar por">
+							<ion-select-option value="todas">Todas</ion-select-option>
+							<ion-select-option value="semana">Última semana</ion-select-option>
+							<ion-select-option value="mes">Último mes</ion-select-option>
+						</ion-select>
+					</ion-item>
 
-			<ion-content class="ion-padding">
-
-				<!-- FILTRO  con IONIC, para seleccionar todas, ultima semana o mes-->
-				<ion-item>
-					<ion-select id="slcFiltro" label="Filtrar por">
-						<ion-select-option value="todas">Todas</ion-select-option>
-						<ion-select-option value="semana">Última semana</ion-select-option>
-						<ion-select-option value="mes">Último mes</ion-select-option>
-					</ion-select>
-				</ion-item>
-
-				<!-- CONTENEDOR DEL LISTADO -->
-				<div id="contenedorPeliculas"></div>
-
-			</ion-content>
+					<!-- CONTENEDOR DEL LISTADO -->
+					<div id="contenedorPeliculas"></div>
+				</ion-content>
 			</ion-page>
 
 			<ion-page class="ion-page" id="page-estadistica">
-			<ion-header>
-				<ion-toolbar>
-					<ion-buttons slot="start">
-						<ion-menu-button></ion-menu-button>
-					</ion-buttons>
-				<ion-title>Estadisticas</ion-title>
-				</ion-toolbar>
-			</ion-header>
-			
-			<ion-content>
-				<!-- SON 2 CATEGORIAS(Espacios de información), OSEA TENGO Q MOSTRAR: -->
-				<!--1°Mostrar las categorías y su cantidad de películas registradas por el usuario -->
-				<!--2°Mostrar porcentaje de películas registradas aptas para mayores de 12 años y para el resto.  -->
-			</ion-content>
+				<ion-header>
+					<ion-toolbar>
+						<ion-buttons slot="start">
+							<ion-menu-button></ion-menu-button>
+						</ion-buttons>
+						<ion-title>Estadisticas</ion-title>
+					</ion-toolbar>
+				</ion-header>
+
+				<ion-content>
+					<!-- SON 2 CATEGORIAS(Espacios de información), OSEA TENGO Q MOSTRAR: -->
+					<!--1°Mostrar las categorías y su cantidad de películas registradas por el usuario -->
+					<!--2°Mostrar porcentaje de películas registradas aptas para mayores de 12 años y para el resto.  -->
+				</ion-content>
 			</ion-page>
 			<ion-page class="ion-page" id="page-mapa">
 				<ion-header>
@@ -215,12 +221,9 @@
 
 				<ion-content class="ion-padding">
 					<h2>Usuarios por País</h2>
-					<div id="mapa" style="height:300px;"></div>
+					<div id="mapa" style="height: 300px"></div>
 				</ion-content>
 			</ion-page>
-
-
-
 		</ion-app>
 		<footer><p>TDMGenAI Obligatorio -- Oscar Rodriguez 181371 Nicolas Coelho 353473</p></footer>
 		<script src="JS/codigo.js"></script>
