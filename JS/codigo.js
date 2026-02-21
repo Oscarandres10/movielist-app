@@ -223,10 +223,10 @@ function navegar(evt) {
 	let token = localStorage.getItem("token");
 
 	// 🔐 Protección de rutas
-	if (!token && paginaDestino != "/login" && paginaDestino != "/registro") {
+	/* if (!token && paginaDestino != "/login" && paginaDestino != "/registro") {
 		ruteo.push("/login");
 		return;
-	}
+	}  */
 
 	ocultarPaginas();
 
@@ -241,6 +241,10 @@ function navegar(evt) {
 			break;
 
 		case "/agregarPelicula":
+			if (!token && paginaDestino != "/login" && paginaDestino != "/registro") {
+				ruteo.push("/login");
+				return;
+			}
 			document.querySelector("#page-agregarPelicula").style.display = "block";
 			cargarCategorias();
 			break;
