@@ -10,7 +10,8 @@ inicio();
 function inicio() {
 	if (localStorage.getItem("token") != null && localStorage.getItem("token") != "") {
 		setTimeout(() => {
-			ruteo.push("/pelicula");
+			//ruteo.push("/pelicula"); //Si quiero que me redireccione a pelicula al iniciar, descomento esta linea y comento la de abajo
+			ruteo.push("/");
 		}, 50);
 	}
 }
@@ -91,7 +92,7 @@ async function registro() {
 			if (response.ok) {
 				localStorage.setItem("token", data.token);
 				localStorage.setItem("usuario", JSON.stringify(data.usuario));
-				ruteo.push("/pelicula");
+				ruteo.push("/");
 			} else {
 				mostrarMensaje(data.error);
 			}
@@ -220,7 +221,7 @@ async function agregarPelicula() {
 
 function navegar(evt) {
 	let paginaDestino = evt.detail.to; // 🔹 PRIMERO ESTO
-	let token = localStorage.getItem("token");
+	//let token = localStorage.getItem("token");
 
 	// 🔐 Protección de rutas
 	/* if (!token && paginaDestino != "/login" && paginaDestino != "/registro") {
@@ -372,14 +373,20 @@ function filtrarPeliculas() {
 
 //Quiero que al hacer logout, me limpie el local storage y me pushee al login
 function logout() {
-	//Borramos los datos de la sesion
-	localStorage.removeItem("token");
-	localStorage.removeItem("usuario");
-	//La lista de pelicula la limpiamos y vaciamos el contoenedor de peliculas
-	peliculasGlobal = [];
-	document.querySelector("#contenedorPeliculas").innerHTML = "";
-	//Y nos vamos al loginn
-	ruteo.push("/login");
+	let token = localStorage.getItem("token");
+	if (!token) {
+		console.log("test");
+		mostrarMensaje("Usuario no logueado");
+	} else {
+		//Borramos los datos de la sesion
+		localStorage.removeItem("token");
+		localStorage.removeItem("usuario");
+		//La lista de pelicula la limpiamos y vaciamos el contoenedor de peliculas
+		peliculasGlobal = [];
+		document.querySelector("#contenedorPeliculas").innerHTML = "";
+		//Y nos vamos a la Pagina Principal
+		ruteo.push("/");
+	}
 }
 
 /*FUNCIONES GENERICAS*/
@@ -387,6 +394,24 @@ function ocultarPaginas() {
 	let paginas = document.querySelectorAll(".ion-page");
 	for (let i = 1; i < paginas.length; i++) {
 		paginas[i].style.display = "none";
+	}
+
+	// OCULTAR BOTONES DE MENU SI CORRESPONDE
+	let token = localStorage.getItem("token");
+	if (token) {
+		document.querySelectorAll(".ocultarLogout").forEach((e) => {
+			e.style.display = "block";
+		});
+		document.querySelectorAll(".ocultarLogin").forEach((e) => {
+			e.style.display = "none";
+		});
+	} else {
+		document.querySelectorAll(".ocultarLogout").forEach((e) => {
+			e.style.display = "none";
+		});
+		document.querySelectorAll(".ocultarLogin").forEach((e) => {
+			e.style.display = "block";
+		});
 	}
 }
 
