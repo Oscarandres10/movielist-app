@@ -111,7 +111,8 @@ async function registro() {
 // ESTO CONSULTAR CON NICO   porque no esta en uso creo.
 
 // $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
-
+//Confirmación no se está usando, de momento comentado.
+/*
 function mostrarCategorias(categorias) {
 	const select = document.getElementById("slcCategoria");
 
@@ -126,7 +127,7 @@ function mostrarCategorias(categorias) {
             `; //Cumplo con el id, el emoji y el nombre!
 		}
 	}
-}
+}*/
 
 /*Funcion para cargar los Paises en el REGISTRO, para crear el select */
 async function cargarPaises() {
