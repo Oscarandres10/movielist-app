@@ -1,5 +1,6 @@
 const ruteo = document.querySelector("#ruteo");
 const menu = document.querySelector("#menu");
+const homepage = document.querySelector("#page-home");
 
 let peliculasGlobal = [];
 let urlBase = "https://movielist.develotion.com";
@@ -53,7 +54,7 @@ async function login() {
 				//Aqui voy a guardar el token
 				localStorage.setItem("token", data.token);
 				localStorage.setItem("usuario", JSON.stringify(data.usuario));
-				ruteo.push("/pelicula"); //Aqui redirecciono el login a el apartado de pelicula
+				ruteo.push("/"); //Aqui redirecciono el login a el apartado de pelicula
 			} else {
 				mostrarMensaje(data.mensaje || "Usuario o contraseña incorrectos");
 				//SI TIRA ERROR 409 esta correcto, funciona así la API.!!!
@@ -267,7 +268,7 @@ function navegar(evt) {
 			break;
 
 		default:
-			document.querySelector("#page-home").style.display = "block";
+			homepage.style.display = "block";
 			break;
 	}
 }
@@ -384,6 +385,9 @@ function logout() {
 		//La lista de pelicula la limpiamos y vaciamos el contoenedor de peliculas
 		peliculasGlobal = [];
 		document.querySelector("#contenedorPeliculas").innerHTML = "";
+
+		ocultarPaginas();
+		homepage.style.display = "block"; // Tenemos que mostrar la Pagina Principal, porque hacemos logout y ocultamos todo.
 		//Y nos vamos a la Pagina Principal
 		ruteo.push("/");
 	}
