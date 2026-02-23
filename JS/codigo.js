@@ -156,7 +156,7 @@ async function cargarCategorias() {
 		});
 
 		let data = await response.json();
-		console.log(data);
+		//console.log(data);
 
 		if (response.ok) {
 			let select = document.querySelector("#slcCategoria");

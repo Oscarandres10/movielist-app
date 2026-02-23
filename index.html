@@ -160,7 +160,8 @@
 							<ion-input label="Nombre" id="txtNombrePelicula" type="text"></ion-input>
 						</ion-item>
 						<ion-item>
-							<ion-datetime id="txtFecha" presentation="date" max=""></ion-datetime>
+							<ion-datetime id="txtFecha" presentation="date"></ion-datetime>
+							<!-- Elimine max="" en ion-datetime por el error que daba en console. -->
 						</ion-item>
 						<ion-item>
 							<ion-textarea label="Comentario" id="txtComentario"></ion-textarea>
