@@ -483,7 +483,7 @@ async function mostrarEmoji(codigo) {
 				while (x < data.categorias.length && !catBuscada) {
 					if (data.categorias[x].id === codigo) {
 						catBuscada = true;
-						return data.categorias[x].emoji;
+						return data.categorias[x].nombre + " " + data.categorias[x].emoji;
 					}
 					x++;
 				}
@@ -492,7 +492,6 @@ async function mostrarEmoji(codigo) {
 			}
 		} else {
 			console.log("ERROR");
-			//mostrarMensaje(data.mensaje);
 		}
 	} catch (error) {
 		mostrarMensaje("Error catch");
