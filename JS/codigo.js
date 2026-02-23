@@ -332,8 +332,8 @@ function mostrarListado(peliculas) {
                     <ion-card-title>${p.nombre}</ion-card-title>
                 </ion-card-header>
                 <ion-card-content>
-                    Fecha: ${p.fecha}<br>
-                    Comentario: ${p.comentario}
+                    Fecha de Estreno: ${p.fechaEstreno}<br>
+                    Categoria: ${p.idCategoria}<br>
                 </ion-card-content>
                 <ion-button expand="block" color="danger" onclick="eliminarPelicula(${p.id})">
                     Eliminar
