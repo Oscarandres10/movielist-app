@@ -91,17 +91,19 @@ async function registro() {
 			let data = await response.json();
 
 			if (response.ok) {
-				localStorage.setItem("token", data.token);
-				localStorage.setItem("usuario", JSON.stringify(data.usuario));
+				//localStorage.setItem("token", data.token); // Igual que abajo
+				//localStorage.setItem("usuario", JSON.stringify(data.usuario)); // tengo dudas esto capaz borramos
+				mostrarMensaje("Usuario registrado");
 				ruteo.push("/");
 			} else {
-				mostrarMensaje(data.error);
+				console.log(data.mensaje);
+				mostrarMensaje(data.mensaje);
 			}
 		} else {
-			mostrarMensaje("Verifique los campos nuevamente");
+			mostrarMensaje("Tenemos que llenar todos los campos.");
 		}
 	} catch (error) {
-		mostrarMensaje("Error!!!!");
+		mostrarMensaje("Error al registrar usuario");
 	}
 }
 
@@ -419,11 +421,11 @@ function ocultarPaginas() {
 	}
 }
 
-function mostrarMensaje(mensaje) {
+async function mostrarMensaje(mensaje) {
 	let toast = document.createElement("ion-toast");
 	toast.duration = 1500;
 	toast.message = mensaje;
-	toast.position = "bottom";
+	toast.position = "middle";
 	document.body.append(toast);
-	toast.present();
+	await toast.present();
 }
