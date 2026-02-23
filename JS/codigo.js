@@ -107,6 +107,11 @@ async function registro() {
 	}
 }
 
+// $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
+// ESTO CONSULTAR CON NICO   porque no esta en uso creo.
+
+// $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
+
 function mostrarCategorias(categorias) {
 	const select = document.getElementById("slcCategoria");
 
@@ -316,30 +321,29 @@ async function obtenerPeliculas() {
 	}
 }
 
-function mostrarListado(peliculas) {
+async function mostrarListado(peliculas) {
 	let contenedor = document.querySelector("#contenedorPeliculas");
 	contenedor.innerHTML = "";
 
 	if (peliculas.length === 0) {
 		contenedor.innerHTML = "<p>No hay películas para mostrar.</p>";
-		return;
-	}
-
-	for (let p of peliculas) {
-		contenedor.innerHTML += `
+	} else {
+		for (let p of peliculas) {
+			contenedor.innerHTML += `
             <ion-card>
                 <ion-card-header>
                     <ion-card-title>${p.nombre}</ion-card-title>
                 </ion-card-header>
                 <ion-card-content>
                     Fecha de Estreno: ${p.fechaEstreno}<br>
-                    Categoria: ${p.idCategoria}<br>
+                    Categoria: ${await mostrarEmoji(p.idCategoria)}<br>
                 </ion-card-content>
                 <ion-button expand="block" color="danger" onclick="eliminarPelicula(${p.id})">
                     Eliminar
                 </ion-button>
             </ion-card>
         `;
+		}
 	}
 }
 
@@ -456,4 +460,41 @@ async function mostrarMensaje(mensaje) {
 
 	document.body.append(toast);
 	await toast.present();
+}
+
+async function mostrarEmoji(codigo) {
+	try {
+		let token = localStorage.getItem("token");
+
+		let response = await fetch(`${urlBase}/categorias`, {
+			method: "GET",
+			headers: {
+				"Content-Type": "application/json",
+				Authorization: `Bearer ${token}`,
+			},
+		});
+
+		let data = await response.json();
+
+		if (response.ok) {
+			if (data.categorias.length > 0) {
+				let catBuscada = false;
+				let x = 0;
+				while (x < data.categorias.length && !catBuscada) {
+					if (data.categorias[x].id === codigo) {
+						catBuscada = true;
+						return data.categorias[x].emoji;
+					}
+					x++;
+				}
+			} else {
+				return "NO hay Categorias disponibles";
+			}
+		} else {
+			console.log("ERROR");
+			//mostrarMensaje(data.mensaje);
+		}
+	} catch (error) {
+		mostrarMensaje("Error catch");
+	}
 }
