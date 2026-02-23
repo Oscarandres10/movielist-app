@@ -53,7 +53,7 @@ async function login() {
 			if (response.ok) {
 				//Aqui voy a guardar el token
 				localStorage.setItem("token", data.token);
-				localStorage.setItem("usuario", JSON.stringify(data.usuario));
+				localStorage.setItem("usuario", JSON.stringify(usuario));
 				ruteo.push("/"); //Aqui redirecciono el login a el apartado de pelicula
 			} else {
 				mostrarMensaje(data.mensaje || "Usuario o contraseña incorrectos");
@@ -91,8 +91,8 @@ async function registro() {
 			let data = await response.json();
 
 			if (response.ok) {
-				//localStorage.setItem("token", data.token); // Igual que abajo
-				//localStorage.setItem("usuario", JSON.stringify(data.usuario)); // tengo dudas esto capaz borramos
+				localStorage.setItem("token", data.token);
+				localStorage.setItem("usuario", JSON.stringify(usuario));
 				mostrarMensaje("Usuario registrado");
 				ruteo.push("/");
 			} else {
