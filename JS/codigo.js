@@ -391,6 +391,7 @@ function logout() {
 		ocultarPaginas();
 		homepage.style.display = "block"; // Tenemos que mostrar la Pagina Principal, porque hacemos logout y ocultamos todo.
 		//Y nos vamos a la Pagina Principal
+		mostrarMensaje("Logout exitoso");
 		ruteo.push("/");
 	}
 }
@@ -426,6 +427,7 @@ async function mostrarMensaje(mensaje) {
 	toast.duration = 1500;
 	toast.message = mensaje;
 	toast.position = "middle";
+	toast.positionAnchor = "footer";
 	document.body.append(toast);
 	await toast.present();
 }
