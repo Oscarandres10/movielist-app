@@ -224,42 +224,60 @@ async function agregarPelicula() {
 
 function navegar(evt) {
 	let paginaDestino = evt.detail.to; // 🔹 PRIMERO ESTO
-	//let token = localStorage.getItem("token");
-
-	// 🔐 Protección de rutas
-	/* if (!token && paginaDestino != "/login" && paginaDestino != "/registro") {
-		ruteo.push("/login");
-		return;
-	}  */
+	let token = localStorage.getItem("token");
+	let usuario = localStorage.getItem("usuario");
 
 	ocultarPaginas();
 
 	switch (paginaDestino) {
 		case "/login":
-			document.querySelector("#page-login").style.display = "block";
+			if (token && usuario) {
+				mostrarMensaje("Ya estás logueado. Redirigiendo a Paginal Principal.");
+				cerrarMenu();
+				ruteo.push("/");
+			} else {
+				document.querySelector("#page-login").style.display = "block";
+			}
 			break;
 
 		case "/registro":
-			document.querySelector("#page-registro").style.display = "block";
-			cargarPaises();
+			if (token && usuario) {
+				mostrarMensaje("Ya estás logueado. Redirigiendo a Paginal Principal.");
+				cerrarMenu();
+				ruteo.push("/");
+			} else {
+				document.querySelector("#page-registro").style.display = "block";
+				cargarPaises();
+			}
 			break;
 
 		case "/agregarPelicula":
-			if (!token && paginaDestino != "/login" && paginaDestino != "/registro") {
-				ruteo.push("/login");
-				return;
+			if (!token && !usuario) {
+				mostrarMensaje("Debes iniciar sesión para agregar una película. Redirigiendo a Login");
+				ruteo.push("/login"); // Redirigiendo a Login Page.
+			} else {
+				document.querySelector("#page-agregarPelicula").style.display = "block";
+				cargarCategorias();
 			}
-			document.querySelector("#page-agregarPelicula").style.display = "block";
-			cargarCategorias();
 			break;
 
 		case "/pelicula":
-			document.querySelector("#page-pelicula").style.display = "block";
-			obtenerPeliculas();
+			if (!token && !usuario) {
+				mostrarMensaje("Para ver el listado de Peliculas debes estar logueado. Redirigiendo a Login");
+				ruteo.push("/login"); // Redirigiendo a Login Page.
+			} else {
+				document.querySelector("#page-pelicula").style.display = "block";
+				obtenerPeliculas();
+			}
 			break;
 
 		case "/estadistica":
-			document.querySelector("#page-estadistica").style.display = "block";
+			if (!token && !usuario) {
+				mostrarMensaje("Para ver las Estadisticas debes estar logueado. Redirigiendo a Login");
+				ruteo.push("/login"); // Redirigiendo a Login Page.
+			} else {
+				document.querySelector("#page-estadistica").style.display = "block";
+			}
 			break;
 
 		case "/mapa":
