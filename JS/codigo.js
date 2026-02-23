@@ -338,11 +338,18 @@ async function mostrarListado(peliculas) {
                     Fecha de Estreno: ${p.fechaEstreno}<br>
                     Categoria: ${await mostrarEmoji(p.idCategoria)}<br>
                 </ion-card-content>
-                <ion-button expand="block" color="danger" onclick="eliminarPelicula(${p.id})">
+                <ion-button expand="block" color="danger" class="eliminarPeli" data-id="${p.id}">
                     Eliminar
                 </ion-button>
             </ion-card>
         `;
+		}
+		let losBotones = contenedor.querySelectorAll(".eliminarPeli");
+
+		for (let btn of losBotones) {
+			btn.addEventListener("click", () => {
+				eliminarPelicula(btn.getAttribute("data-id"));
+			});
 		}
 	}
 }
@@ -351,7 +358,7 @@ async function eliminarPelicula(id) {
 	try {
 		let token = localStorage.getItem("token");
 
-		let response = await fetch(`${urlBase}/peliculas?idPelicula=${id}`, {
+		let response = await fetch(`${urlBase}/peliculas/${id}`, {
 			method: "DELETE",
 			headers: {
 				Authorization: `Bearer ${token}`,
