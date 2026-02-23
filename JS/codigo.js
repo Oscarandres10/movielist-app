@@ -422,12 +422,20 @@ function ocultarPaginas() {
 	}
 }
 
+let toast;
 async function mostrarMensaje(mensaje) {
-	let toast = document.createElement("ion-toast");
+	// Agrego if Para borrar Multiples mensages que se muestran si se hacen mensages antes del tiempo.
+
+	if (toast) {
+		await toast.dismiss();
+	}
+
+	toast = await document.createElement("ion-toast");
+
 	toast.duration = 1500;
 	toast.message = mensaje;
-	toast.position = "middle";
-	toast.positionAnchor = "footer";
+	toast.position = "top";
+
 	document.body.append(toast);
 	await toast.present();
 }
