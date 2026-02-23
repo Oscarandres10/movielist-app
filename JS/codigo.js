@@ -379,28 +379,32 @@ async function eliminarPelicula(id) {
 }
 
 function filtrarPeliculas() {
-	let filtro = document.querySelector("#slcFiltro").value;
-	let hoy = new Date();
+    let filtro = document.querySelector("#slcFiltro").value;
 
-	let filtradas = peliculasGlobal;
+    if (filtro === "todas") {
+        mostrarListado(peliculasGlobal);
+        return;
+    }
 
-	if (filtro === "semana") {
-		filtradas = peliculasGlobal.filter((p) => {
-			let fecha = new Date(p.fecha);
-			let diffDias = (hoy - fecha) / (1000 * 60 * 60 * 24);
-			return diffDias <= 7;
-		});
-	}
+    let hoy = new Date();
+    hoy.setHours(0,0,0,0);
 
-	if (filtro === "mes") {
-		filtradas = peliculasGlobal.filter((p) => {
-			let fecha = new Date(p.fecha);
-			let diffDias = (hoy - fecha) / (1000 * 60 * 60 * 24);
-			return diffDias <= 30;
-		});
-	}
+    let fechaLimite = new Date(hoy);
 
-	mostrarListado(filtradas);
+    if (filtro === "semana") {
+        fechaLimite.setDate(hoy.getDate() - 7);
+    }
+
+    if (filtro === "mes") {
+        fechaLimite.setDate(hoy.getDate() - 30);
+    }
+
+    let filtradas = peliculasGlobal.filter(p => {
+        let fecha = new Date(p.fechaEstreno);
+        return fecha >= fechaLimite && fecha <= hoy;
+    });
+
+    mostrarListado(filtradas);
 }
 
 //Quiero que al hacer logout, me limpie el local storage y me pushee al login
