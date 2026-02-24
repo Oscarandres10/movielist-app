@@ -5,8 +5,9 @@ const homepage = document.querySelector("#page-home");
 let categoriasGlobal = [];
 let peliculasGlobal = [];
 let urlBase = "https://movielist.develotion.com";
+let urlBaseRestCountries = "https://restcountries.com/v3.1/name/";
 let token = localStorage.getItem("token");
-
+let map;
 inicio();
 
 function inicio() {
@@ -161,8 +162,7 @@ async function cargarCategorias() {
 		//console.log(data);
 
 		if (response.ok) {
-
-			categoriasGlobal = data.categorias;//Modifico para Estadistica y tener guardada la categoria.
+			categoriasGlobal = data.categorias; //Modifico para Estadistica y tener guardada la categoria.
 
 			let select = document.querySelector("#slcCategoria");
 			select.innerHTML = "";
@@ -183,7 +183,6 @@ async function cargarCategorias() {
 }
 
 function cargarEstadisticas() {
-
 	let contenedor = document.querySelector("#page-estadistica ion-content");
 	contenedor.innerHTML = "";
 
@@ -191,7 +190,7 @@ function cargarEstadisticas() {
 		contenedor.innerHTML = "<p>No hay películas registradas</p>";
 		return;
 	}
-								/*//////////////////////////////////
+	/*//////////////////////////////////
 										B) Cantidad por Caategoria
 								///////////////////////////////////*/
 
@@ -207,7 +206,7 @@ function cargarEstadisticas() {
 		htmlCategorias += `<p>${categoria.emoji} ${categoria.nombre}: ${cantidad}</p>`;
 	}
 
-								/*//////////////////////////////////
+	/*//////////////////////////////////
 										B) Porcentaje +12
 								//////////////////////////////////*/
 
@@ -335,7 +334,6 @@ function navegar(evt) {
 			} else {
 				document.querySelector("#page-pelicula").style.display = "block";
 				obtenerPeliculas();
-				
 			}
 			break;
 
@@ -345,8 +343,8 @@ function navegar(evt) {
 				ruteo.push("/login"); // Redirigiendo a Login Page.
 			} else {
 				document.querySelector("#page-estadistica").style.display = "block";
-				cargarCategorias();     // 🔥 necesario
-				obtenerPeliculas();     // 🔥 necesario
+				cargarCategorias(); // 🔥 necesario
+				obtenerPeliculas(); // 🔥 necesario
 
 				setTimeout(() => {
 					cargarEstadisticas();
@@ -448,32 +446,32 @@ async function eliminarPelicula(id) {
 }
 
 function filtrarPeliculas() {
-    let filtro = document.querySelector("#slcFiltro").value;
+	let filtro = document.querySelector("#slcFiltro").value;
 
-    if (filtro === "todas") {
-        mostrarListado(peliculasGlobal);
-        return;
-    }
+	if (filtro === "todas") {
+		mostrarListado(peliculasGlobal);
+		return;
+	}
 
-    let hoy = new Date();
-    hoy.setHours(0,0,0,0);
+	let hoy = new Date();
+	hoy.setHours(0, 0, 0, 0);
 
-    let fechaLimite = new Date(hoy);
+	let fechaLimite = new Date(hoy);
 
-    if (filtro === "semana") {
-        fechaLimite.setDate(hoy.getDate() - 7);
-    }
+	if (filtro === "semana") {
+		fechaLimite.setDate(hoy.getDate() - 7);
+	}
 
-    if (filtro === "mes") {
-        fechaLimite.setDate(hoy.getDate() - 30);
-    }
+	if (filtro === "mes") {
+		fechaLimite.setDate(hoy.getDate() - 30);
+	}
 
-    let filtradas = peliculasGlobal.filter(p => {
-        let fecha = new Date(p.fechaEstreno);
-        return fecha >= fechaLimite && fecha <= hoy;
-    });
+	let filtradas = peliculasGlobal.filter((p) => {
+		let fecha = new Date(p.fechaEstreno);
+		return fecha >= fechaLimite && fecha <= hoy;
+	});
 
-    mostrarListado(filtradas);
+	mostrarListado(filtradas);
 }
 
 //Quiero que al hacer logout, me limpie el local storage y me pushee al login
@@ -501,6 +499,12 @@ function logout() {
 /*FUNCIONES GENERICAS*/
 function ocultarPaginas() {
 	let paginas = document.querySelectorAll(".ion-page");
+
+	if (map) {
+		map.remove();
+		map = null;
+	}
+
 	for (let i = 1; i < paginas.length; i++) {
 		paginas[i].style.display = "none";
 	}
@@ -575,5 +579,67 @@ async function mostrarEmoji(codigo) {
 		}
 	} catch (error) {
 		mostrarMensaje("Error catch");
+	}
+}
+
+// . Mapa de usuarios por país: se deberán mostrar en un mapa 10 markers, cada uno
+// con un tooltip que muestre la cantidad de personas registradas en la aplicación que
+// son de ese país
+
+async function mostrarMapa() {
+	map = L.map("map").setView([20, 0], 2);
+	L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+		maxZoom: 19,
+		attribution: '&copy; <a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+	}).addTo(map);
+	let usuarios = await obtenerPaisesUsuarios();
+
+	for (let i = 0; i < 10 && i < usuarios.length; i++) {
+		let coord = await obtenerCoordenadas(usuarios[i].nombre);
+		console.log(coord);
+		L.marker([coord.latitud, coord.longitud])
+			.addTo(map)
+			.bindPopup(usuarios[i].cantidadDeUsuarios + " usuarios de " + usuarios[i].nombre)
+			.openPopup();
+	}
+}
+
+async function obtenerPaisesUsuarios() {
+	//let usuarios = [];
+	try {
+		let token = localStorage.getItem("token");
+
+		let response = await fetch(`${urlBase}/usuariosPorPais`, {
+			method: "GET",
+			headers: {
+				"Content-Type": "application/json",
+				Authorization: `Bearer ${token}`,
+			},
+		});
+		let data = await response.json();
+		if (response.ok) {
+			return data.paises;
+		} else {
+			return "NO hay paises disponibles";
+		}
+	} catch (error) {
+		mostrarMensaje("Error al obtener paises de usuarios");
+	}
+}
+
+async function obtenerCoordenadas(nombrePais) {
+	try {
+		let response = await fetch(`${urlBaseRestCountries}${nombrePais}`);
+		let data = await response.json();
+		if (response.ok) {
+			return {
+				latitud: data[0].latlng[0],
+				longitud: data[0].latlng[1],
+			};
+		} else {
+			return "No se pudieron obtener las coordenadas";
+		}
+	} catch (error) {
+		mostrarMensaje("Error al obtener coordenadas");
 	}
 }

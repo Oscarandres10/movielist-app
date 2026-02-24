@@ -226,12 +226,24 @@
 
 				<ion-content class="ion-padding">
 					<h2>Usuarios por País</h2>
-					<div id="mapa" style="height: 300px"></div>
+					<div id="map" style="height: 300px"></div>
 				</ion-content>
 			</ion-page>
 		</ion-app>
 		<footer><p>TDMGenAI Obligatorio -- Oscar Rodriguez 181371 Nicolas Coelho 353473</p></footer>
 		<ion-toast id="toast"></ion-toast>
 		<script src="JS/codigo.js"></script>
+
+		<!--  LEAFLET MAPA -->
+		<script
+			src="https://unpkg.com/leaflet@1.9.3/dist/leaflet.js"
+			integrity="sha256-WBkoXOwTeyKclOHuWtc+i2uENFpDZ9YPdf5Hf+D7ewM="
+			crossorigin=""
+		></script>
+		<style>
+			#map {
+				height: 680px;
+			}
+		</style>
 	</body>
 </html>
