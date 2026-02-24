@@ -353,10 +353,15 @@ function navegar(evt) {
 			break;
 
 		case "/mapa":
-			setTimeout(() => {
-				mostrarMapa();
-			}, 50);
-			document.querySelector("#page-mapa").style.display = "block";
+			if (!token && !usuario) {
+				mostrarMensaje("Para ver el Mapa debes estar logueado. Redirigiendo a Login");
+				ruteo.push("/login"); // Redirigiendo a Login Page.
+			} else {
+				setTimeout(() => {
+					mostrarMapa();
+				}, 50);
+				document.querySelector("#page-mapa").style.display = "block";
+			}
 			break;
 
 		default:
