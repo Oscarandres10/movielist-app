@@ -76,7 +76,7 @@ async function registro() {
 		let usuario = document.querySelector("#txtRegUsuario").value;
 		let password = document.querySelector("#txtRegPassword").value;
 		let pais = document.querySelector("#slcPais").value;
-
+		console.log(`pais: ${pais}`);
 		if (usuario && password && pais) {
 			let response = await fetch(`${urlBase}/usuarios`, {
 				method: "POST",
@@ -86,7 +86,7 @@ async function registro() {
 				body: JSON.stringify({
 					usuario: usuario,
 					password: password,
-					pais: pais,
+					idPais: pais,
 				}),
 			});
 
@@ -243,15 +243,15 @@ async function agregarPelicula() {
 	let nombre = document.querySelector("#txtNombrePelicula").value;
 	let fecha = document.querySelector("#txtFecha").value;
 	let comentario = document.querySelector("#txtComentario").value;
-	
+
 	if (!categoria || !nombre || !fecha || !comentario) {
 		mostrarMensaje("Revisar que todos los campos esten completos.");
 		return;
-	} 
+	}
 
 	if (!validarNombre(nombre)) {
 		mostrarMensaje("El nombre debe tener al menos 3 caracteres.");
-    return;
+		return;
 	}
 
 	if (!validarComentario(comentario)) {
@@ -281,44 +281,44 @@ async function agregarPelicula() {
 	try {
 		let token = localStorage.getItem("token");
 
-		//Aqui voy a Enviar el comentario al GenAI 
+		//Aqui voy a Enviar el comentario al GenAI
 		let responseIA = await fetch(`${urlBase}/genai`, {
-					method: "POST",
-					headers: {
-						"Content-Type": "application/json",
-						Authorization: `Bearer ${token}`
-					},
-					body: JSON.stringify({
-						prompt: comentario
-					})
-				});
-        let dataIA = await responseIA.json();
+			method: "POST",
+			headers: {
+				"Content-Type": "application/json",
+				Authorization: `Bearer ${token}`,
+			},
+			body: JSON.stringify({
+				prompt: comentario,
+			}),
+		});
+		let dataIA = await responseIA.json();
 		if (!responseIA.ok) {
-            mostrarMensaje(dataIA.mensaje || "No se pudo analizar el comentario correctamente.");
-            return;
-        }
-        // Si es Negativo voy a arrojar el mensaje de que no puedo registrarla
+			mostrarMensaje(dataIA.mensaje || "No se pudo analizar el comentario correctamente.");
+			return;
+		}
+		// Si es Negativo voy a arrojar el mensaje de que no puedo registrarla
 		//Para ello agarro el sentiment que es donde me saldrá si es "Negativo", "Neutro" o "Positivo"
-        if (dataIA.sentiment === "Negativo") {
-            mostrarMensaje("No se pueden registrar peliculas con comentarios NEGATIVOS!!!!");
-            return;
-        }
+		if (dataIA.sentiment === "Negativo") {
+			mostrarMensaje("No se pueden registrar peliculas con comentarios NEGATIVOS!!!!");
+			return;
+		}
 
-        //Y para el resto de los casos, si es neutro o positivo, agrego!
-        let response = await fetch(`${urlBase}/peliculas`, {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json",
-                Authorization: `Bearer ${token}`
-            },
-            body: JSON.stringify({
-                idCategoria: categoria,
-                nombre: nombre,
-                fecha: fecha,
-                /*comentario: comentario 
+		//Y para el resto de los casos, si es neutro o positivo, agrego!
+		let response = await fetch(`${urlBase}/peliculas`, {
+			method: "POST",
+			headers: {
+				"Content-Type": "application/json",
+				Authorization: `Bearer ${token}`,
+			},
+			body: JSON.stringify({
+				idCategoria: categoria,
+				nombre: nombre,
+				fecha: fecha,
+				/*comentario: comentario 
 				la letra habla de que el Comentario "No Forma aprte del registro."*/
-            })
-        });
+			}),
+		});
 
 		let data = await response.json();
 
@@ -636,7 +636,6 @@ async function mostrarEmoji(codigo) {
 // con un tooltip que muestre la cantidad de personas registradas en la aplicación que
 // son de ese país
 
-
 // America del Sur
 //Latitude: -15.0
 //Longitude: -60.0
@@ -648,13 +647,13 @@ async function mostrarMapa() {
 		attribution: '&copy; <a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>',
 	}).addTo(map);
 	let paises = await obtenerPaises();
-	
+
 	for (let i = 0; i < paises.length; i++) {
 		let latitud = paises[i].latitud;
 		let longitud = paises[i].longitud;
-		
+
 		let usuarios = await obtenerUsuariosPorPais(paises[i].id);
-		
+
 		L.marker([latitud, longitud])
 			.addTo(map)
 			.bindPopup(`<strong>${paises[i].nombre}</strong><br>Cantidad de usuarios: ${usuarios}`)
@@ -663,8 +662,7 @@ async function mostrarMapa() {
 }
 
 async function obtenerPaises() {
-	try{
-		
+	try {
 		let response = await fetch(`${urlBase}/paises`, {
 			method: "GET",
 			headers: {
@@ -673,13 +671,14 @@ async function obtenerPaises() {
 			},
 		});
 		let data = await response.json();
-		if(response.ok) {
+		if (response.ok) {
 			return data.paises;
 		} else {
+			//console.log("ERROR ACA?");
 			return "NO hay paises disponibles";
 		}
 	} catch (error) {
-		mostrarMensaje(error.message);  // oh poner algo nuestro.
+		mostrarMensaje(error.message); // oh poner algo nuestro.
 	}
 }
 
@@ -694,9 +693,7 @@ async function obtenerUsuariosPorPais(id) {
 		});
 		let data = await response.json();
 		if (response.ok) {
-			
 			return data.paises[0].cantidadDeUsuarios;
-;
 		} else {
 			return "NO hay paises disponibles";
 		}
@@ -705,33 +702,33 @@ async function obtenerUsuariosPorPais(id) {
 	}
 }
 
-// #region VALIDACIONES 
+// #region VALIDACIONES
 function validarNombre(nombre) {
-    if (!nombre || nombre.trim().length < 3) {
-        return false;
-    }
-    return true;
+	if (!nombre || nombre.trim().length < 3) {
+		return false;
+	}
+	return true;
 }
 function validarComentario(comentario) {
-    if (!comentario || comentario.trim().length < 3) {
-        return false;
-    }
-    return true;
+	if (!comentario || comentario.trim().length < 3) {
+		return false;
+	}
+	return true;
 }
 function validarCategoria(idCategoria) {
-    for (let c of categoriasGlobal) {
-        if (c.id == idCategoria) {
-            return true;
-        }
-    }
-    return false;
+	for (let c of categoriasGlobal) {
+		if (c.id == idCategoria) {
+			return true;
+		}
+	}
+	return false;
 }
 function validarFecha(fecha) {
-    let hoy = new Date();
-    let fechaSeleccionada = new Date(fecha);
+	let hoy = new Date();
+	let fechaSeleccionada = new Date(fecha);
 
-    if (fechaSeleccionada > hoy) {
-        return false;
-    }
-    return true;
+	if (fechaSeleccionada > hoy) {
+		return false;
+	}
+	return true;
 }
