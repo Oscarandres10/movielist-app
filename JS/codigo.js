@@ -602,12 +602,12 @@ async function mostrarMapa() {
 	for (let i = 0; i < paises.length; i++) {
 		let latitud = paises[i].latitud;
 		let longitud = paises[i].longitud;
+		
 		let usuarios = await obtenerUsuariosPorPais(paises[i].id);
 		
 		L.marker([latitud, longitud])
 			.addTo(map)
-			.bindPopup(`${paises[i].nombre}`)
-			.bindPopup(`<br>Cantidad de usuarios: ${usuarios}`)
+			.bindPopup(`<strong>${paises[i].nombre}</strong><br>Cantidad de usuarios: ${usuarios}`)
 			.openPopup();
 	}
 }
