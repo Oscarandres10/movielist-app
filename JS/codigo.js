@@ -5,7 +5,7 @@ const homepage = document.querySelector("#page-home");
 let categoriasGlobal = [];
 let peliculasGlobal = [];
 let urlBase = "https://movielist.develotion.com";
-let urlBaseRestCountries = "https://restcountries.com/v3.1/name/";
+//let urlBaseRestCountries = "https://restcountries.com/v3.1/name/";
 let token = localStorage.getItem("token");
 let map;
 inicio();
@@ -586,30 +586,56 @@ async function mostrarEmoji(codigo) {
 // con un tooltip que muestre la cantidad de personas registradas en la aplicación que
 // son de ese país
 
+
+// America del Sur
+//Latitude: -15.0
+//Longitude: -60.0
+
 async function mostrarMapa() {
-	map = L.map("map").setView([20, 0], 2);
+	map = L.map("map").setView([-15, -60], 3);
 	L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
 		maxZoom: 19,
 		attribution: '&copy; <a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>',
 	}).addTo(map);
-	let usuarios = await obtenerPaisesUsuarios();
-
-	for (let i = 0; i < 10 && i < usuarios.length; i++) {
-		let coord = await obtenerCoordenadas(usuarios[i].nombre);
-		console.log(coord);
-		L.marker([coord.latitud, coord.longitud])
+	let paises = await obtenerPaises();
+	
+	for (let i = 0; i < paises.length; i++) {
+		let latitud = paises[i].latitud;
+		let longitud = paises[i].longitud;
+		let usuarios = await obtenerUsuariosPorPais(paises[i].id);
+		
+		L.marker([latitud, longitud])
 			.addTo(map)
-			.bindPopup(usuarios[i].cantidadDeUsuarios + " usuarios de " + usuarios[i].nombre)
+			.bindPopup(`${paises[i].nombre}`)
+			.bindPopup(`<br>Cantidad de usuarios: ${usuarios}`)
 			.openPopup();
 	}
 }
 
-async function obtenerPaisesUsuarios() {
-	//let usuarios = [];
-	try {
-		let token = localStorage.getItem("token");
+async function obtenerPaises() {
+	try{
+		
+		let response = await fetch(`${urlBase}/paises`, {
+			method: "GET",
+			headers: {
+				"Content-Type": "application/json",
+				Authorization: `Bearer ${token}`,
+			},
+		});
+		let data = await response.json();
+		if(response.ok) {
+			return data.paises;
+		} else {
+			return "NO hay paises disponibles";
+		}
+	} catch (error) {
+		mostrarMensaje(error.message);  // oh poner algo nuestro.
+	}
+}
 
-		let response = await fetch(`${urlBase}/usuariosPorPais`, {
+async function obtenerUsuariosPorPais(id) {
+	try {
+		let response = await fetch(`${urlBase}/usuariosPorPais/${id}`, {
 			method: "GET",
 			headers: {
 				"Content-Type": "application/json",
@@ -618,28 +644,13 @@ async function obtenerPaisesUsuarios() {
 		});
 		let data = await response.json();
 		if (response.ok) {
-			return data.paises;
+			
+			return data.paises[0].cantidadDeUsuarios;
+;
 		} else {
 			return "NO hay paises disponibles";
 		}
 	} catch (error) {
 		mostrarMensaje("Error al obtener paises de usuarios");
-	}
-}
-
-async function obtenerCoordenadas(nombrePais) {
-	try {
-		let response = await fetch(`${urlBaseRestCountries}${nombrePais}`);
-		let data = await response.json();
-		if (response.ok) {
-			return {
-				latitud: data[0].latlng[0],
-				longitud: data[0].latlng[1],
-			};
-		} else {
-			return "No se pudieron obtener las coordenadas";
-		}
-	} catch (error) {
-		mostrarMensaje("Error al obtener coordenadas");
 	}
 }
