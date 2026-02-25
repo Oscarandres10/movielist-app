@@ -415,7 +415,7 @@ async function navegar(evt) {
 
 async function obtenerPeliculas() {
 	try {
-		let token = localStorage.getItem("token");
+		//let token = localStorage.getItem("token");
 
 		let response = await fetch(`${urlBase}/peliculas`, {
 			headers: {
@@ -427,7 +427,7 @@ async function obtenerPeliculas() {
 
 		if (response.ok) {
 			peliculasGlobal = data.peliculas;
-			mostrarListado(peliculasGlobal);
+			await mostrarListado(peliculasGlobal);
 		} else {
 			mostrarMensaje(data.mensaje);
 		}
