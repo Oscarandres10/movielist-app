@@ -169,12 +169,22 @@ function cargarEstadisticas() {
 	
 	
 	//peliculasGlobal = [];   // Esto es para testing cuando viene sin peliculas.
-	mostrarCat.innerHTML += `<h2 class="ion-text-center">Películas por Categoría</h2>`;
-	if (peliculasGlobal.length === 0) {
-		mostrarCat.innerHTML += "<p class='ion-text-center '>No hay películas registradas</p>";
-		mostrarPor.innerHTML += `<h2 class="ion-text-center">Porcentaje por Edad</h2>`;
-        mostrarPor.innerHTML += "<p class='ion-text-center'>No hay datos para calcular porcentajes</p>";
-	} else {
+	mostrarCat.innerHTML += `
+        <ion-card-header>
+            <ion-card-title class="ion-text-center">Películas por Categoría</ion-card-title>
+        </ion-card-header>
+        <ion-card-content id="contenidoCat">
+        </ion-card-content>`;
+		
+		let contenidoCat = document.querySelector("#contenidoCat");
+	
+		if (peliculasGlobal.length === 0) {
+			contenidoCat.innerHTML = "<p class='ion-text-center'>No hay películas registradas</p>";
+			
+			// Titulo de Porcentaje Para Cuando Mensajes estan vacios
+			mostrarPor.innerHTML += `<h2 class="ion-text-center">Porcentaje por Edad</h2>`;
+			mostrarPor.innerHTML += "<p class='ion-text-center'>No hay datos para calcular porcentajes</p>";
+		} else {
 	/*//////////////////////////////////
 	B) Cantidad por Categoria
 	///////////////////////////////////*/
@@ -186,7 +196,7 @@ function cargarEstadisticas() {
 					cantidad++;
 				}
 			}
-			mostrarCat.innerHTML += `<p class='ion-text-center'>${categoria.emoji} ${categoria.nombre}: ${cantidad}</p>`;
+			contenidoCat.innerHTML += `<p class='ion-text-center'>${categoria.emoji} ${categoria.nombre}: ${cantidad}</p>`;
 		}
 	
 	/*//////////////////////////////////
@@ -212,11 +222,15 @@ function cargarEstadisticas() {
 		let porcentajeMayores = ((mayores12 * 100) / total).toFixed(2);
 		let porcentajeResto = (100 - porcentajeMayores).toFixed(2);
 
-		mostrarPor.innerHTML += `
-			<h2 class="ion-text-center">Porcentaje por Edad</h2>
-			<p class='ion-text-center'>Aptas +12: ${porcentajeMayores}%</p>
-			<p class='ion-text-center'>Menores de 12: ${porcentajeResto}%</p>
-		`;
+		mostrarPor.innerHTML = `
+            <ion-card-header>
+                <ion-card-title class="ion-text-center">Porcentaje por Edad</ion-card-title>
+            </ion-card-header>
+            <ion-card-content>
+                <p class='ion-text-center'>Aptas +12: ${porcentajeMayores}%</p>
+                <p class='ion-text-center'>Menores de 12: ${porcentajeResto}%</p>
+            </ion-card-content>
+        `;
 	}
 	
 }
@@ -686,7 +700,7 @@ async function obtenerUsuariosPorPais(id) {
 	}
 }
 
-// #region VALIDACIONES
+// ##region VALIDACIONES
 function validarNombre(nombre) {
 	if (!nombre || nombre.trim().length < 3) {
 		return false;
@@ -716,3 +730,5 @@ function validarFecha(fecha) {
 	}
 	return true;
 }
+
+// ##endregion
