@@ -376,7 +376,7 @@ async function navegar(evt) {
 				ruteo.push("/login"); // Redirigiendo a Login Page.
 			} else {
 				document.querySelector("#page-pelicula").style.display = "block";
-				obtenerPeliculas();
+				await obtenerPeliculas();
 			}
 			break;
 
@@ -484,7 +484,7 @@ async function eliminarPelicula(id) {
 
 		if (response.ok) {
 			mostrarMensaje("Película eliminada correctamente");
-			obtenerPeliculas();
+			await obtenerPeliculas();  
 		} else {
 			mostrarMensaje(data.mensaje);
 		}
