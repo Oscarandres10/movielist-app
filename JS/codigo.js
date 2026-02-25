@@ -161,32 +161,32 @@ async function cargarCategorias() {
 }
 
 function cargarEstadisticas() {
-	let contenedor = document.querySelector("#page-estadistica ion-content");
-	contenedor.innerHTML = "";
-
+	let mostrarCat = document.querySelector("#mostrarCategorias");
+	let mostrarPor = document.querySelector("#mostrarPorcentaje");
+	//contenedor.innerHTML = "";
+	//peliculasGlobal = [];
+	mostrarCat.innerHTML += `<h2 class="ion-text-center">Películas por Categoría</h2>`;
 	if (peliculasGlobal.length === 0) {
-		contenedor.innerHTML = "<p>No hay películas registradas</p>";
-		return;
-	}
+		mostrarCat.innerHTML += "<p>No hay películas registradas</p>";
+		
+	} else {
 	/*//////////////////////////////////
-										B) Cantidad por Caategoria
-								///////////////////////////////////*/
+	B) Cantidad por Categoria
+	///////////////////////////////////*/
 
-	let htmlCategorias = "<h2>Películas por Categoría</h2>";
-
-	for (let categoria of categoriasGlobal) {
-		let cantidad = 0;
-		for (let pelicula of peliculasGlobal) {
-			if (pelicula.idCategoria == categoria.id) {
-				cantidad++;
+		for (let categoria of categoriasGlobal) {
+			let cantidad = 0;
+			for (let pelicula of peliculasGlobal) {
+				if (pelicula.idCategoria == categoria.id) {
+					cantidad++;
+				}
 			}
+			mostrarCat.innerHTML += `<p>${categoria.emoji} ${categoria.nombre}: ${cantidad}</p>`;
 		}
-		htmlCategorias += `<p>${categoria.emoji} ${categoria.nombre}: ${cantidad}</p>`;
 	}
-
 	/*//////////////////////////////////
-										B) Porcentaje +12
-								//////////////////////////////////*/
+	B) Porcentaje +12
+	//////////////////////////////////*/
 
 	let total = peliculasGlobal.length;
 	let mayores12 = 0;
@@ -207,6 +207,62 @@ function cargarEstadisticas() {
 	let porcentajeMayores = ((mayores12 * 100) / total).toFixed(2);
 	let porcentajeResto = (100 - porcentajeMayores).toFixed(2);
 
+	mostrarPor.innerHTML += `
+		<h2 class="ion-text-center">Porcentaje por Edad</h2>
+		<p>Aptas +12: ${porcentajeMayores}%</p>
+		<p>Menores de 12: ${porcentajeResto}%</p>
+	`;
+
+	//contenedor.innerHTML = htmlCategorias + htmlPorcentajes;
+}
+
+/* function cargarEstadisticas() {
+	let contenedor = document.querySelector("#page-estadistica ion-content");
+	contenedor.innerHTML = "";
+
+	if (peliculasGlobal.length === 0) {
+		contenedor.innerHTML = "<p>No hay películas registradas</p>";
+		return;
+	} */
+	/*//////////////////////////////////
+										B) Cantidad por Caategoria
+								///////////////////////////////////*/
+
+	/* let htmlCategorias = "<h2>Películas por Categoría</h2>";
+
+	for (let categoria of categoriasGlobal) {
+		let cantidad = 0;
+		for (let pelicula of peliculasGlobal) {
+			if (pelicula.idCategoria == categoria.id) {
+				cantidad++;
+			}
+		}
+		htmlCategorias += `<p>${categoria.emoji} ${categoria.nombre}: ${cantidad}</p>`;
+	} */
+
+	/*//////////////////////////////////
+										B) Porcentaje +12
+								//////////////////////////////////*/
+
+	/* let total = peliculasGlobal.length;
+	let mayores12 = 0;
+
+	for (let pelicula of peliculasGlobal) {
+		let categoriaEncontrada = null;
+		for (let categoria of categoriasGlobal) {
+			if (categoria.id == pelicula.idCategoria) {
+				categoriaEncontrada = categoria;
+				break;
+			}
+		}
+		if (categoriaEncontrada && categoriaEncontrada.edad_requerida >= 12) {
+			mayores12++;
+		}
+	} */
+
+	/* let porcentajeMayores = ((mayores12 * 100) / total).toFixed(2);
+	let porcentajeResto = (100 - porcentajeMayores).toFixed(2);
+
 	let htmlPorcentajes = `
 		<h2>Porcentaje por Edad</h2>
 		<p>Aptas +12: ${porcentajeMayores}%</p>
@@ -214,7 +270,7 @@ function cargarEstadisticas() {
 	`;
 
 	contenedor.innerHTML = htmlCategorias + htmlPorcentajes;
-}
+} */
 
 async function agregarPelicula() {
 	let categoria = document.querySelector("#slcCategoria").value;
