@@ -249,26 +249,6 @@ async function agregarPelicula() {
 		return;
 	}
 
-	if (!validarNombre(nombre)) {
-		mostrarMensaje("El nombre debe tener al menos 3 caracteres.");
-		return;
-	}
-
-	if (!validarComentario(comentario)) {
-		mostrarMensaje("El comentario debe tener al menos 3 caracteres.");
-		return;
-	}
-
-	if (!validarCategoria(categoria)) {
-		mostrarMensaje("La categoría seleccionada no es válida.");
-		return;
-	}
-
-	if (!validarFecha(fecha)) {
-		mostrarMensaje("La fecha no puede ser futura.");
-		return;
-	}
-
 	//Voy a guardar la fecha de hoy y la seleccionada para compararla.
 	let hoy = new Date();
 	let fechaSeleccionada = new Date(fecha);
@@ -702,36 +682,3 @@ async function obtenerUsuariosPorPais(id) {
 		mostrarMensaje("Error al obtener paises de usuarios");
 	}
 }
-
-// ##region VALIDACIONES
-function validarNombre(nombre) {
-	if (!nombre || nombre.trim().length < 3) {
-		return false;
-	}
-	return true;
-}
-function validarComentario(comentario) {
-	if (!comentario || comentario.trim().length < 3) {
-		return false;
-	}
-	return true;
-}
-function validarCategoria(idCategoria) {
-	for (let c of categoriasGlobal) {
-		if (c.id == idCategoria) {
-			return true;
-		}
-	}
-	return false;
-}
-function validarFecha(fecha) {
-	let hoy = new Date();
-	let fechaSeleccionada = new Date(fecha);
-
-	if (fechaSeleccionada > hoy) {
-		return false;
-	}
-	return true;
-}
-
-// ##endregion
