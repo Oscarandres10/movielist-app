@@ -5,7 +5,6 @@ const homepage = document.querySelector("#page-home");
 let categoriasGlobal = [];
 let peliculasGlobal = [];
 let urlBase = "https://movielist.develotion.com";
-//let urlBaseRestCountries = "https://restcountries.com/v3.1/name/";
 let token = localStorage.getItem("token");
 let map;
 inicio();
@@ -13,7 +12,6 @@ inicio();
 function inicio() {
 	if (localStorage.getItem("token") != null && localStorage.getItem("token") != "") {
 		setTimeout(() => {
-			//ruteo.push("/pelicula"); //Si quiero que me redireccione a pelicula al iniciar, descomento esta linea y comento la de abajo
 			ruteo.push("/");
 		}, 50);
 	}
@@ -137,7 +135,7 @@ async function cargarCategorias() {
 		});
 
 		let data = await response.json();
-		//console.log(data);
+		
 
 		if (response.ok) {
 			categoriasGlobal = data.categorias; //Modifico para Estadistica y tener guardada la categoria.
@@ -169,7 +167,7 @@ function cargarEstadisticas() {
 	mostrarCat.innerHTML = "";
 	mostrarPor.innerHTML = "";
 	
-	//contenedor.innerHTML = "";
+	
 	//peliculasGlobal = [];   // Esto es para testing cuando viene sin peliculas.
 	mostrarCat.innerHTML += `<h2 class="ion-text-center">Películas por Categoría</h2>`;
 	if (peliculasGlobal.length === 0) {
@@ -220,64 +218,9 @@ function cargarEstadisticas() {
 			<p class='ion-text-center'>Menores de 12: ${porcentajeResto}%</p>
 		`;
 	}
-	//contenedor.innerHTML = htmlCategorias + htmlPorcentajes;
+	
 }
 
-/* function cargarEstadisticas() {
-	let contenedor = document.querySelector("#page-estadistica ion-content");
-	contenedor.innerHTML = "";
-
-	if (peliculasGlobal.length === 0) {
-		contenedor.innerHTML = "<p>No hay películas registradas</p>";
-		return;
-	} */
-	/*//////////////////////////////////
-										B) Cantidad por Caategoria
-								///////////////////////////////////*/
-
-	/* let htmlCategorias = "<h2>Películas por Categoría</h2>";
-
-	for (let categoria of categoriasGlobal) {
-		let cantidad = 0;
-		for (let pelicula of peliculasGlobal) {
-			if (pelicula.idCategoria == categoria.id) {
-				cantidad++;
-			}
-		}
-		htmlCategorias += `<p>${categoria.emoji} ${categoria.nombre}: ${cantidad}</p>`;
-	} */
-
-	/*//////////////////////////////////
-										B) Porcentaje +12
-								//////////////////////////////////*/
-
-	/* let total = peliculasGlobal.length;
-	let mayores12 = 0;
-
-	for (let pelicula of peliculasGlobal) {
-		let categoriaEncontrada = null;
-		for (let categoria of categoriasGlobal) {
-			if (categoria.id == pelicula.idCategoria) {
-				categoriaEncontrada = categoria;
-				break;
-			}
-		}
-		if (categoriaEncontrada && categoriaEncontrada.edad_requerida >= 12) {
-			mayores12++;
-		}
-	} */
-
-	/* let porcentajeMayores = ((mayores12 * 100) / total).toFixed(2);
-	let porcentajeResto = (100 - porcentajeMayores).toFixed(2);
-
-	let htmlPorcentajes = `
-		<h2>Porcentaje por Edad</h2>
-		<p>Aptas +12: ${porcentajeMayores}%</p>
-		<p>Menores de 12: ${porcentajeResto}%</p>
-	`;
-
-	contenedor.innerHTML = htmlCategorias + htmlPorcentajes;
-} */
 
 async function agregarPelicula() {
 	let categoria = document.querySelector("#slcCategoria").value;
@@ -374,7 +317,7 @@ async function agregarPelicula() {
 	}
 }
 
-function navegar(evt) {
+async function navegar(evt) {
 	let paginaDestino = evt.detail.to;
 	let token = localStorage.getItem("token");
 	let usuario = localStorage.getItem("usuario");
@@ -429,8 +372,8 @@ function navegar(evt) {
 				ruteo.push("/login"); // Redirigiendo a Login Page.
 			} else {
 				document.querySelector("#page-estadistica").style.display = "block";
-				cargarCategorias(); // 🔥 necesario
-				obtenerPeliculas(); // 🔥 necesario
+				await cargarCategorias(); // 🔥 necesario
+				await obtenerPeliculas(); // 🔥 necesario
 
 				setTimeout(() => {
 					cargarEstadisticas();
