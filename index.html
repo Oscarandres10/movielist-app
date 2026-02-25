@@ -98,15 +98,9 @@
 				</ion-header>
 
 				<ion-content class="ion-padding">
-					<h1>Bienvenido a tu MovieList 2</h1>
+					<h1>Tu MovieList</h1>
 				</ion-content>
-				<!-- <ion-footer style="display: block; bottom: 0; position: absolute; z-index: 999;">
-        <ion-toolbar>
-            <p style="text-align: center; font-size: 11px; margin: 0;">
-                TDMGenAI Obligatorio -- Oscar Rodriguez 181371 Nicolas Coelho 353473
-            </p>
-        </ion-toolbar>
-    </ion-footer> -->
+				
 			</ion-page>
 
 			<!-- LOGIN -->
@@ -120,10 +114,24 @@
 					</ion-toolbar>
 				</ion-header>
 				<ion-content class="ion-padding">
-					<h2>Login</h2>
-					<ion-input label="Usuario" id="txtNombreUsuario"></ion-input>
-					<ion-input label="Password" id="txtPassword" type="password"></ion-input>
-					<ion-button id="btnLogin">Login</ion-button>
+					<!-- <div class="login-wrapper ion-justify-content-center ion-align-items-center">
+						<h2>Login</h2>
+						<ion-input label="Usuario" id="txtNombreUsuario"></ion-input>
+						<ion-input label="Password" id="txtPassword" type="password"></ion-input>
+						<ion-button id="btnLogin">Login</ion-button>
+					</div> -->
+
+					<div class="login-wrapper">
+    
+						<div class="login-card">
+							<h2 class="ion-text-center">Login</h2>
+							<ion-input label="Usuario" label-placement="floating" fill="outline" id="txtNombreUsuario" class="ion-margin-bottom"></ion-input>
+							<ion-input label="Password" label-placement="floating" fill="outline" id="txtPassword" type="password"></ion-input>
+							<ion-button expand="block" id="btnLogin" class="ion-margin-top">Login</ion-button>
+						</div>
+
+					</div>
+					</ion-content>
 				</ion-content>
 			</ion-page>
 
