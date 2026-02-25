@@ -648,7 +648,7 @@ async function obtenerPaises() {
 			method: "GET",
 			headers: {
 				"Content-Type": "application/json",
-				Authorization: `Bearer ${token}`,
+				Authorization: `Bearer ${localStorage.getItem("token")}`,
 			},
 		});
 		let data = await response.json();
@@ -669,7 +669,7 @@ async function obtenerUsuariosPorPais(id) {
 			method: "GET",
 			headers: {
 				"Content-Type": "application/json",
-				Authorization: `Bearer ${token}`,
+				Authorization: `Bearer ${localStorage.getItem("token")}`,
 			},
 		});
 		let data = await response.json();
