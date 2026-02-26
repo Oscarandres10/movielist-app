@@ -36,7 +36,8 @@ async function inicio() {
 			}, 50); */
 		} else {
 			console.warn("Token expirado, redirigiendo a login.");
-			logout(); // Envio al logout para no repetir codigo, ya que hace lo mismo.
+			// Envio TRUE al logout para que no salte un mensaje si es al inicio.
+			logout(true); // Envio al logout para no repetir codigo, ya que hace lo mismo.
 		}
 	} catch (error) {
 		console.error(error);
@@ -131,7 +132,7 @@ async function registro() {
 	}
 }
 
-function logout() {
+function logout(estado = false) {
 	//let token = localStorage.getItem("token");
 	if (!token) {
 		console.log("test");
@@ -147,7 +148,7 @@ function logout() {
 
 		ocultarPaginas();
 		homepage.style.display = "block";
-		mostrarMensaje("Logout exitoso");
+		if (!estado) mostrarMensaje("Logout exitoso"); // muestro mensaje si se realizo logout desde pagin y no por expiracion.
 		ruteo.push("/");
 	}
 }
