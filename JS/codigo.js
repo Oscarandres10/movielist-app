@@ -16,7 +16,9 @@ async function inicio() {
 	let token = localStorage.getItem("token");
 
 	if (!token) {
-		ruteo.push("/");
+		setTimeout(() => {
+			ruteo.push("/");
+		}, 100);
 		return;
 	}
 
@@ -31,9 +33,9 @@ async function inicio() {
 
 			console.log("Token es Valido");
 
-			/* setTimeout(() => {
+			setTimeout(() => {
 				ruteo.push("/");
-			}, 50); */
+			}, 50);
 		} else {
 			console.warn("Token expirado, redirigiendo a login.");
 			// Envio TRUE al logout para que no salte un mensaje si es al inicio.
@@ -159,7 +161,7 @@ function logout(estado = false) {
 
 async function navegar(evt) {
 	let paginaDestino = evt.detail.to;
-	let token = localStorage.getItem("token");
+	//let token = localStorage.getItem("token");
 	let usuario = localStorage.getItem("usuario");
 
 	ocultarPaginas();
@@ -277,15 +279,12 @@ async function agregarPelicula() {
 		return;
 	}
 	try {
-		let token = localStorage.getItem("token");
+		//let token = localStorage.getItem("token");
 
 		//Aqui voy a Enviar el comentario al GenAI
 		let responseIA = await fetch(`${urlBase}/genai`, {
 			method: "POST",
-			headers: {
-				"Content-Type": "application/json",
-				Authorization: `Bearer ${token}`,
-			},
+			headers: getHeaders(),
 			body: JSON.stringify({
 				prompt: comentario,
 			}),
@@ -305,10 +304,7 @@ async function agregarPelicula() {
 		//Y para el resto de los casos, si es neutro o positivo, agrego!
 		let response = await fetch(`${urlBase}/peliculas`, {
 			method: "POST",
-			headers: {
-				"Content-Type": "application/json",
-				Authorization: `Bearer ${token}`,
-			},
+			headers: getHeaders(),
 			body: JSON.stringify({
 				idCategoria: categoria,
 				nombre: nombre,
@@ -330,12 +326,11 @@ async function agregarPelicula() {
 
 async function obtenerPeliculas() {
 	try {
-		let token = localStorage.getItem("token");
+		//let token = localStorage.getItem("token");
 
 		let response = await fetch(`${urlBase}/peliculas`, {
-			headers: {
-				Authorization: `Bearer ${token}`,
-			},
+			method: "GET",
+			headers: getHeaders(),
 		});
 
 		let data = await response.json();
@@ -386,13 +381,11 @@ async function mostrarListado(peliculas) {
 
 async function eliminarPelicula(id) {
 	try {
-		let token = localStorage.getItem("token");
+		//let token = localStorage.getItem("token");
 
 		let response = await fetch(`${urlBase}/peliculas/${id}`, {
 			method: "DELETE",
-			headers: {
-				Authorization: `Bearer ${token}`,
-			},
+			headers: getHeaders(),
 		});
 
 		let data = await response.json();
@@ -437,19 +430,16 @@ function filtrarPeliculas() {
 	mostrarListado(filtradas);
 }
 
-async function mostrarEmoji(codigo) {
+/* function mostrarEmoji(codigo) {
 	try {
-		let token = localStorage.getItem("token");
+		//let token = localStorage.getItem("token");
 
-		let response = await fetch(`${urlBase}/categorias`, {
+		let response = fetch(`${urlBase}/categorias`, {
 			method: "GET",
-			headers: {
-				"Content-Type": "application/json",
-				Authorization: `Bearer ${token}`,
-			},
+			headers: getHeaders(),
 		});
 
-		let data = await response.json();
+		let data = response.json();
 
 		if (response.ok) {
 			if (data.categorias.length > 0) {
@@ -471,6 +461,17 @@ async function mostrarEmoji(codigo) {
 	} catch (error) {
 		mostrarMensaje("Error catch");
 	}
+} */
+
+function mostrarEmoji(codigo) {
+	// Cambio para Variable Global Que la actualizamos al Inicio()
+
+	for (let c of categoriasGlobal) {
+		if (c.id == codigo) {
+			return `${c.nombre} ${c.emoji}`;
+		}
+	}
+	return "La Categoria no Existe";
 }
 
 // #endregion
@@ -711,7 +712,7 @@ function ocultarPaginas() {
 	}
 
 	// OCULTAR BOTONES DE MENU SI CORRESPONDE
-	let token = localStorage.getItem("token");
+	//let token = localStorage.getItem("token");
 	if (token) {
 		document.querySelectorAll(".ocultarLogout").forEach((e) => {
 			e.style.display = "block";
@@ -730,9 +731,10 @@ function ocultarPaginas() {
 }
 
 function getHeaders() {
+	let elToken = token || localStorage.getItem("token");
 	return {
 		"Content-Type": "application/json",
-		Authorization: `Bearer ${localStorage.getItem("token")}`,
+		Authorization: `Bearer ${elToken}`,
 	};
 }
 //#endregion
