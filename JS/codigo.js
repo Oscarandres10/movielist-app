@@ -26,6 +26,7 @@ async function inicio() {
 				let data = await response.json();
 				categoriasGlobal = data.categorias;
 				token = tokenViejo;
+				//cargarCategorias(); //COMENTADO PARA EL NUEVO SISTEMA DE CARGARCATEGORIA
 				console.log("Token Actualizado");
 
 				setTimeout(() => {
@@ -42,6 +43,8 @@ async function inicio() {
 			console.error("Error de Conexion:", error);
 			mostrarMensaje("Sin conexion al Servidor");
 		}
+	}else{
+		ruteo.push("/");
 	}
 }
 
@@ -221,7 +224,22 @@ async function navegar(evt) {
 				}, 300);
 			}
 			break;
+/*
+			case "/estadistica":
+			if (!token && !usuario) {
+				mostrarMensaje("Para ver las Estadisticas debes estar logueado. Redirigiendo a Login");
+				ruteo.push("/login"); // Redirigiendo a Login Page.
+			} else {
+				document.querySelector("#page-estadistica").style.display = "block";
+				cargarCategorias(); // 🔥 necesario
+				await obtenerPeliculas(); // 🔥 necesario
 
+				setTimeout(() => {
+					cargarEstadisticas();
+				}, 300);
+			}
+			break;
+*/
 		case "/mapa":
 			if (!token && !usuario) {
 				mostrarMensaje("Para ver el Mapa debes estar logueado. Redirigiendo a Login");
@@ -479,7 +497,9 @@ async function cargarPaises() {
 		option.textContent = p.nombre;
 		select.appendChild(option);
 	}
-}async function cargarCategorias() {
+}
+
+async function cargarCategorias() {
 	try {
 		let miToken = localStorage.getItem("token");
 		let response = await fetch(`${urlBase}/categorias`, {
@@ -514,6 +534,19 @@ async function cargarPaises() {
 		mostrarMensaje("Error de conexión");
 	}
 }
+
+/*
+function cargarCategorias() {
+	let select = document.querySelector("#slcCategoria");
+	select.innerHTML = "";
+
+	for (let c of categoriasGlobal) {
+		let option = document.createElement("ion-select-option");
+		option.value = c.id;
+		option.textContent = c.emoji + " " + c.nombre;
+		select.appendChild(option);
+	}
+} */
 
 function cargarEstadisticas() {
 	let mostrarCat = document.querySelector("#mostrarCategorias");
