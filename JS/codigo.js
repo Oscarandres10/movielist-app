@@ -135,7 +135,6 @@ async function registro() {
 }
 
 function logout(estado = false) {
-	//let token = localStorage.getItem("token");
 	if (!token) {
 		console.log("test");
 		mostrarMensaje("Usuario no logueado");
@@ -161,7 +160,7 @@ function logout(estado = false) {
 
 async function navegar(evt) {
 	let paginaDestino = evt.detail.to;
-	//let token = localStorage.getItem("token");
+
 	let usuario = localStorage.getItem("usuario");
 
 	ocultarPaginas();
@@ -262,8 +261,6 @@ async function agregarPelicula() {
 		return;
 	}
 	try {
-		//let token = localStorage.getItem("token");
-
 		//Aqui voy a Enviar el comentario al GenAI
 		let responseIA = await fetch(`${urlBase}/genai`, {
 			method: "POST",
@@ -309,8 +306,6 @@ async function agregarPelicula() {
 
 async function obtenerPeliculas() {
 	try {
-		//let token = localStorage.getItem("token");
-
 		let response = await fetch(`${urlBase}/peliculas`, {
 			method: "GET",
 			headers: getHeaders(),
@@ -364,8 +359,6 @@ async function mostrarListado(peliculas) {
 
 async function eliminarPelicula(id) {
 	try {
-		//let token = localStorage.getItem("token");
-
 		let response = await fetch(`${urlBase}/peliculas/${id}`, {
 			method: "DELETE",
 			headers: getHeaders(),
@@ -649,7 +642,7 @@ function ocultarPaginas() {
 	}
 
 	// OCULTAR BOTONES DE MENU SI CORRESPONDE
-	//let token = localStorage.getItem("token");
+
 	if (token) {
 		document.querySelectorAll(".ocultarLogout").forEach((e) => {
 			e.style.display = "block";
