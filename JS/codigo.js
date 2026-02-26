@@ -9,12 +9,41 @@ let token = localStorage.getItem("token");
 let map;
 inicio();
 
-function inicio() {
-	if (localStorage.getItem("token") != null && localStorage.getItem("token") != "") {
-		setTimeout(() => {
-			ruteo.push("/");
-		}, 50);
+async function inicio() {
+	let tokenViejo = localStorage.getItem("token");
+	
+	if (tokenViejo) {
+		try{
+			let response = await fetch(`${urlBase}/categorias`, {
+				method: "GET",
+				headers: getHeaders()
+			});
+		
+			if(response.ok) {
+				let data = await response.json();
+				categoriasGlobal = data.categorias;
+				token = tokenViejo;
+			
+				console.log("Token Actualizado");
+
+				setTimeout(() => {
+				ruteo.push("/");
+				}, 50);
+			} else {
+					console.warn("Token expirado, redirigiendo a login.");
+					localStorage.removeItem("token");
+					localStorage.removeItem("usuario");
+					token = null;
+					ruteo.push("/login");
+			}
+		} catch(error) {
+			console.error("Error de Conexion:", error);
+			mostrarMensaje("Sin conexion al Servidor");
+		}
+		
+		
 	}
+
 }
 
 agregarEvento();
@@ -139,6 +168,8 @@ async function cargarCategorias() {
 		let data = await response.json();
 
 		if (response.ok) {
+			console.log(`Funciono la Carga de Categorias: `);
+			console.log(data.categorias);
 			categoriasGlobal = data.categorias; //Modifico para Estadistica y tener guardada la categoria.
 
 			let select = document.querySelector("#slcCategoria");
@@ -151,6 +182,7 @@ async function cargarCategorias() {
 				select.appendChild(option);
 			}
 		} else {
+			console.log("Categorias    No Autorizado")
 			mostrarMensaje(data.mensaje || "No autorizado");
 		}
 	} catch (error) {
@@ -300,7 +332,7 @@ async function agregarPelicula() {
 
 		if (response.ok) {
 			mostrarMensaje("Película agregada correctamente");
-			ruteo.push("/pelicula");
+			ruteo.push("/");
 		} else {
 			mostrarMensaje(data.mensaje || "Error al agregar");
 		}
@@ -630,12 +662,9 @@ async function mostrarMapa() {
 	}).addTo(map);
 	try {
 		let response = await fetch(`${urlBase}/paises`, {
-			method: "GET",
-			headers: {
-				"Content-Type": "application/json",
-				Authorization: `Bearer ${localStorage.getItem("token")}`,
-			},
-		});
+				method: "GET",
+				headers: getHeaders()
+			});
 		let data = await response.json();
 
 		for (let pais of data.paises) {
@@ -655,27 +684,6 @@ async function mostrarMapa() {
 	}
 }
 
-/* async function obtenerPaises() {
-	try {
-		let response = await fetch(`${urlBase}/paises`, {
-			method: "GET",
-			headers: {
-				"Content-Type": "application/json",
-				Authorization: `Bearer ${localStorage.getItem("token")}`,
-			},
-		});
-		let data = await response.json();
-		if (response.ok) {
-			return data.paises;
-		} else {
-			//console.log("ERROR ACA?");
-			return "NO hay paises disponibles";
-		}
-	} catch (error) {
-		mostrarMensaje(error.message); // oh poner algo nuestro.
-	}
-} */
-
 async function obtenerUsuariosPorPais(id) {
 	try {
 		let response = await fetch(`${urlBase}/usuariosPorPais/${id}`, {
@@ -694,4 +702,13 @@ async function obtenerUsuariosPorPais(id) {
 	} catch (error) {
 		mostrarMensaje("Error al obtener paises de usuarios");
 	}
+}
+
+
+
+function getHeaders() {
+    return {
+        "Content-Type": "application/json",
+        "Authorization": `Bearer ${localStorage.getItem("token")}`
+    };
 }
