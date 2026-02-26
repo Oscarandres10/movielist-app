@@ -11,40 +11,39 @@ let toast;
 inicio();
 agregarEvento();
 
-
 // #region ARRANQUE
 async function inicio() {
-	let tokenViejo = localStorage.getItem("token");
-	
-	if (tokenViejo) {
-		try{
-			let response = await fetch(`${urlBase}/categorias`, {
-				method: "GET",
-				headers: getHeaders()
-			});
-			if(response.ok) {
-				let data = await response.json();
-				categoriasGlobal = data.categorias;
-				token = tokenViejo;
-				//cargarCategorias(); //COMENTADO PARA EL NUEVO SISTEMA DE CARGARCATEGORIA
-				console.log("Token Actualizado");
+	let token = localStorage.getItem("token");
 
-				setTimeout(() => {
-				ruteo.push("/");
-				}, 50);
-			} else {
-					console.warn("Token expirado, redirigiendo a login.");
-					localStorage.removeItem("token");
-					localStorage.removeItem("usuario");
-					token = null;
-					ruteo.push("/login");
-			}
-		} catch(error) {
-			console.error("Error de Conexion:", error);
-			mostrarMensaje("Sin conexion al Servidor");
-		}
-	}else{
+	if (!token) {
 		ruteo.push("/");
+		return;
+	}
+
+	try {
+		let response = await fetch(`${urlBase}/categorias`, {
+			method: "GET",
+			headers: getHeaders(),
+		});
+		if (response.ok) {
+			let data = await response.json();
+			categoriasGlobal = data.categorias;
+			token = tokenViejo;
+
+			console.log("Token Actualizado");
+
+			setTimeout(() => {
+				ruteo.push("/");
+			}, 50);
+		} else {
+			console.warn("Token expirado, redirigiendo a login.");
+			localStorage.removeItem("token");
+			localStorage.removeItem("usuario");
+			token = null;
+			ruteo.push("/login");
+		}
+	} catch (error) {
+		console.error(error);
 	}
 }
 
@@ -151,7 +150,7 @@ function logout() {
 		document.querySelector("#contenedorPeliculas").innerHTML = "";
 
 		ocultarPaginas();
-		homepage.style.display = "block"; 
+		homepage.style.display = "block";
 		mostrarMensaje("Logout exitoso");
 		ruteo.push("/");
 	}
@@ -224,7 +223,7 @@ async function navegar(evt) {
 				}, 300);
 			}
 			break;
-/*
+		/*
 			case "/estadistica":
 			if (!token && !usuario) {
 				mostrarMensaje("Para ver las Estadisticas debes estar logueado. Redirigiendo a Login");
@@ -441,8 +440,6 @@ function filtrarPeliculas() {
 	mostrarListado(filtradas);
 }
 
-
-
 async function mostrarEmoji(codigo) {
 	try {
 		let token = localStorage.getItem("token");
@@ -478,7 +475,6 @@ async function mostrarEmoji(codigo) {
 		mostrarMensaje("Error catch");
 	}
 }
-
 
 // #endregion
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -526,7 +522,7 @@ async function cargarCategorias() {
 				select.appendChild(option);
 			}
 		} else {
-			console.log("Categorias    No Autorizado")
+			console.log("Categorias    No Autorizado");
 			mostrarMensaje(data.mensaje || "No autorizado");
 		}
 	} catch (error) {
@@ -574,7 +570,7 @@ function cargarEstadisticas() {
 		mostrarPor.innerHTML += `<h2 class="ion-text-center">Porcentaje por Edad</h2>`;
 		mostrarPor.innerHTML += "<p class='ion-text-center'>No hay datos para calcular porcentajes</p>";
 	} else {
-	/*//////////////////////////////////
+		/*//////////////////////////////////
 	B) Cantidad por Categoria
 	///////////////////////////////////*/
 
@@ -587,7 +583,7 @@ function cargarEstadisticas() {
 			}
 			contenidoCat.innerHTML += `<p class='ion-text-center'>${categoria.emoji} ${categoria.nombre}: ${cantidad}</p>`;
 		}
-	/*//////////////////////////////////
+		/*//////////////////////////////////
 	B) Porcentaje +12
 	//////////////////////////////////*/
 
@@ -646,9 +642,9 @@ async function mostrarMapa() {
 	}).addTo(map);
 	try {
 		let response = await fetch(`${urlBase}/paises`, {
-				method: "GET",
-				headers: getHeaders()
-			});
+			method: "GET",
+			headers: getHeaders(),
+		});
 		let data = await response.json();
 
 		for (let pais of data.paises) {
@@ -736,11 +732,10 @@ function ocultarPaginas() {
 	}
 }
 
-
 function getHeaders() {
-    return {
-        "Content-Type": "application/json",
-        "Authorization": `Bearer ${localStorage.getItem("token")}`
-    };
+	return {
+		"Content-Type": "application/json",
+		Authorization: `Bearer ${localStorage.getItem("token")}`,
+	};
 }
 //#endregion
