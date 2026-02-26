@@ -53,7 +53,7 @@ async function login() {
 			if (response.ok) {
 				//Aqui voy a guardar el token
 				localStorage.setItem("token", data.token);
-				token = data.token; 
+				token = data.token;
 				localStorage.setItem("usuario", JSON.stringify(usuario));
 				ruteo.push("/"); //Aqui redirecciono el login a el apartado de pelicula
 			} else {
@@ -93,7 +93,7 @@ async function registro() {
 
 			if (response.ok) {
 				localStorage.setItem("token", data.token);
-																			token = data.token; // 🔥 actualizar variable global
+				token = data.token; // 🔥 actualizar variable global
 				localStorage.setItem("usuario", JSON.stringify(usuario));
 				mostrarMensaje("Usuario registrado");
 				ruteo.push("/");
@@ -137,7 +137,6 @@ async function cargarCategorias() {
 		});
 
 		let data = await response.json();
-		
 
 		if (response.ok) {
 			categoriasGlobal = data.categorias; //Modifico para Estadistica y tener guardada la categoria.
@@ -163,13 +162,12 @@ async function cargarCategorias() {
 function cargarEstadisticas() {
 	let mostrarCat = document.querySelector("#mostrarCategorias");
 	let mostrarPor = document.querySelector("#mostrarPorcentaje");
-	
-	// Aca Limpiamos los contenedores para que no nos de errores 
+
+	// Aca Limpiamos los contenedores para que no nos de errores
 	// de Mostrear algo y mostrar otra cosa.
 	mostrarCat.innerHTML = "";
 	mostrarPor.innerHTML = "";
-	
-	
+
 	//peliculasGlobal = [];   // Esto es para testing cuando viene sin peliculas.
 	mostrarCat.innerHTML += `
         <ion-card-header>
@@ -177,17 +175,17 @@ function cargarEstadisticas() {
         </ion-card-header>
         <ion-card-content id="contenidoCat">
         </ion-card-content>`;
-		
-		let contenidoCat = document.querySelector("#contenidoCat");
-	
-		if (peliculasGlobal.length === 0) {
-			contenidoCat.innerHTML = "<p class='ion-text-center'>No hay películas registradas</p>";
-			
-			// Titulo de Porcentaje Para Cuando Mensajes estan vacios
-			mostrarPor.innerHTML += `<h2 class="ion-text-center">Porcentaje por Edad</h2>`;
-			mostrarPor.innerHTML += "<p class='ion-text-center'>No hay datos para calcular porcentajes</p>";
-		} else {
-	/*//////////////////////////////////
+
+	let contenidoCat = document.querySelector("#contenidoCat");
+
+	if (peliculasGlobal.length === 0) {
+		contenidoCat.innerHTML = "<p class='ion-text-center'>No hay películas registradas</p>";
+
+		// Titulo de Porcentaje Para Cuando Mensajes estan vacios
+		mostrarPor.innerHTML += `<h2 class="ion-text-center">Porcentaje por Edad</h2>`;
+		mostrarPor.innerHTML += "<p class='ion-text-center'>No hay datos para calcular porcentajes</p>";
+	} else {
+		/*//////////////////////////////////
 	B) Cantidad por Categoria
 	///////////////////////////////////*/
 
@@ -200,8 +198,8 @@ function cargarEstadisticas() {
 			}
 			contenidoCat.innerHTML += `<p class='ion-text-center'>${categoria.emoji} ${categoria.nombre}: ${cantidad}</p>`;
 		}
-	
-	/*//////////////////////////////////
+
+		/*//////////////////////////////////
 	B) Porcentaje +12
 	//////////////////////////////////*/
 
@@ -234,9 +232,7 @@ function cargarEstadisticas() {
             </ion-card-content>
         `;
 	}
-	
 }
-
 
 async function agregarPelicula() {
 	let categoria = document.querySelector("#slcCategoria").value;
@@ -466,7 +462,7 @@ async function eliminarPelicula(id) {
 
 		if (response.ok) {
 			mostrarMensaje("Película eliminada correctamente");
-			await obtenerPeliculas();  
+			await obtenerPeliculas();
 		} else {
 			mostrarMensaje(data.mensaje);
 		}
@@ -622,27 +618,44 @@ async function mostrarEmoji(codigo) {
 //Longitude: -60.0
 
 async function mostrarMapa() {
+	// Borramos mapas anteriores
+	if (map) {
+		map.remove();
+	}
+
 	map = L.map("map").setView([-15, -60], 3);
 	L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
 		maxZoom: 19,
 		attribution: '&copy; <a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>',
 	}).addTo(map);
-	let paises = await obtenerPaises();
+	try {
+		let response = await fetch(`${urlBase}/paises`, {
+			method: "GET",
+			headers: {
+				"Content-Type": "application/json",
+				Authorization: `Bearer ${localStorage.getItem("token")}`,
+			},
+		});
+		let data = await response.json();
 
-	for (let i = 0; i < paises.length; i++) {
-		let latitud = paises[i].latitud;
-		let longitud = paises[i].longitud;
+		for (let pais of data.paises) {
+			if (!map) return; // Si se apreto un link antes de que termine, salimos.
 
-		let usuarios = await obtenerUsuariosPorPais(paises[i].id);
+			let usuarios = await obtenerUsuariosPorPais(pais.id);
 
-		L.marker([latitud, longitud])
-			.addTo(map)
-			.bindPopup(`<strong>${paises[i].nombre}</strong><br>Cantidad de usuarios: ${usuarios}`)
-			.openPopup();
+			if (!map) return;
+
+			L.marker([pais.latitud, pais.longitud])
+				.addTo(map)
+				.bindPopup(`<strong>${pais.nombre}</strong><br>Cantidad de usuarios: ${usuarios}`);
+		}
+	} catch (error) {
+		if (error.name === "AbortError") return; // En el caso que se navega antes de terminar, no mostramos mensaje de error.
+		console.log("Mapa cancelado");
 	}
 }
 
-async function obtenerPaises() {
+/* async function obtenerPaises() {
 	try {
 		let response = await fetch(`${urlBase}/paises`, {
 			method: "GET",
@@ -661,7 +674,7 @@ async function obtenerPaises() {
 	} catch (error) {
 		mostrarMensaje(error.message); // oh poner algo nuestro.
 	}
-}
+} */
 
 async function obtenerUsuariosPorPais(id) {
 	try {
