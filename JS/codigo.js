@@ -7,8 +7,12 @@ let peliculasGlobal = [];
 let urlBase = "https://movielist.develotion.com";
 let token = localStorage.getItem("token");
 let map;
+let toast;
 inicio();
+agregarEvento();
 
+
+// #region ARRANQUE
 async function inicio() {
 	let tokenViejo = localStorage.getItem("token");
 	
@@ -18,12 +22,10 @@ async function inicio() {
 				method: "GET",
 				headers: getHeaders()
 			});
-		
 			if(response.ok) {
 				let data = await response.json();
 				categoriasGlobal = data.categorias;
 				token = tokenViejo;
-			
 				console.log("Token Actualizado");
 
 				setTimeout(() => {
@@ -40,13 +42,8 @@ async function inicio() {
 			console.error("Error de Conexion:", error);
 			mostrarMensaje("Sin conexion al Servidor");
 		}
-		
-		
 	}
-
 }
-
-agregarEvento();
 
 function agregarEvento() {
 	ruteo.addEventListener("ionRouteWillChange", navegar);
@@ -60,6 +57,9 @@ function cerrarMenu() {
 	menu.close();
 }
 
+// #endregion
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// #region LOGIN, REGISTRO, LOGOUT
 async function login() {
 	try {
 		let usuario = document.querySelector("#txtNombreUsuario").value;
@@ -76,15 +76,13 @@ async function login() {
 					password: password,
 				}),
 			});
-
 			let data = await response.json();
 
 			if (response.ok) {
-				//Aqui voy a guardar el token
 				localStorage.setItem("token", data.token);
 				token = data.token;
 				localStorage.setItem("usuario", JSON.stringify(usuario));
-				ruteo.push("/"); //Aqui redirecciono el login a el apartado de pelicula
+				ruteo.push("/");
 			} else {
 				mostrarMensaje(data.mensaje || "Usuario o contraseña incorrectos");
 				//SI TIRA ERROR 409 esta correcto, funciona así la API.!!!
@@ -96,8 +94,6 @@ async function login() {
 		mostrarMensaje("Error!!!!");
 	}
 }
-
-/*EL REGISTRO CASI IGUAL QUE EL LOGIN,  */
 
 async function registro() {
 	try {
@@ -117,12 +113,11 @@ async function registro() {
 					idPais: pais,
 				}),
 			});
-
 			let data = await response.json();
 
 			if (response.ok) {
 				localStorage.setItem("token", data.token);
-				token = data.token; // 🔥 actualizar variable global
+				token = data.token; // Aqui sobreescribo el token con el nuevo
 				localStorage.setItem("usuario", JSON.stringify(usuario));
 				mostrarMensaje("Usuario registrado");
 				ruteo.push("/");
@@ -138,208 +133,30 @@ async function registro() {
 	}
 }
 
-/*Funcion para cargar los Paises en el REGISTRO, para crear el select */
-async function cargarPaises() {
-	let response = await fetch(`${urlBase}/paises`);
-	let data = await response.json();
-
-	let select = document.querySelector("#slcPais");
-	select.innerHTML = "";
-
-	for (let p of data.paises) {
-		let option = document.createElement("ion-select-option");
-		option.value = p.id;
-		option.textContent = p.nombre;
-		select.appendChild(option);
-	}
-}
-
-async function cargarCategorias() {
-	try {
-		let miToken = localStorage.getItem("token");
-
-		let response = await fetch(`${urlBase}/categorias`, {
-			method: "GET",
-			headers: {
-				Authorization: `Bearer ${miToken}`,
-			},
-		});
-
-		let data = await response.json();
-
-		if (response.ok) {
-			console.log(`Funciono la Carga de Categorias: `);
-			console.log(data.categorias);
-			categoriasGlobal = data.categorias; //Modifico para Estadistica y tener guardada la categoria.
-
-			let select = document.querySelector("#slcCategoria");
-			select.innerHTML = "";
-
-			for (let c of data.categorias) {
-				let option = document.createElement("ion-select-option");
-				option.value = c.id;
-				option.textContent = c.emoji + " " + c.nombre;
-				select.appendChild(option);
-			}
-		} else {
-			console.log("Categorias    No Autorizado")
-			mostrarMensaje(data.mensaje || "No autorizado");
-		}
-	} catch (error) {
-		console.error(error);
-		mostrarMensaje("Error de conexión");
-	}
-}
-
-function cargarEstadisticas() {
-	let mostrarCat = document.querySelector("#mostrarCategorias");
-	let mostrarPor = document.querySelector("#mostrarPorcentaje");
-
-	// Aca Limpiamos los contenedores para que no nos de errores
-	// de Mostrear algo y mostrar otra cosa.
-	mostrarCat.innerHTML = "";
-	mostrarPor.innerHTML = "";
-
-	//peliculasGlobal = [];   // Esto es para testing cuando viene sin peliculas.
-	mostrarCat.innerHTML += `
-        <ion-card-header>
-            <ion-card-title class="ion-text-center">Películas por Categoría</ion-card-title>
-        </ion-card-header>
-        <ion-card-content id="contenidoCat">
-        </ion-card-content>`;
-
-	let contenidoCat = document.querySelector("#contenidoCat");
-
-	if (peliculasGlobal.length === 0) {
-		contenidoCat.innerHTML = "<p class='ion-text-center'>No hay películas registradas</p>";
-
-		// Titulo de Porcentaje Para Cuando Mensajes estan vacios
-		mostrarPor.innerHTML += `<h2 class="ion-text-center">Porcentaje por Edad</h2>`;
-		mostrarPor.innerHTML += "<p class='ion-text-center'>No hay datos para calcular porcentajes</p>";
+function logout() {
+	let token = localStorage.getItem("token");
+	if (!token) {
+		console.log("test");
+		mostrarMensaje("Usuario no logueado");
 	} else {
-		/*//////////////////////////////////
-	B) Cantidad por Categoria
-	///////////////////////////////////*/
+		//Borramos los datos de la sesion, Vaciamos el el PeliculasGlobal, Mostramos la pagina principal
+		localStorage.removeItem("token");
+		localStorage.removeItem("usuario");
+		token = null;
 
-		for (let categoria of categoriasGlobal) {
-			let cantidad = 0;
-			for (let pelicula of peliculasGlobal) {
-				if (pelicula.idCategoria == categoria.id) {
-					cantidad++;
-				}
-			}
-			contenidoCat.innerHTML += `<p class='ion-text-center'>${categoria.emoji} ${categoria.nombre}: ${cantidad}</p>`;
-		}
+		peliculasGlobal = [];
+		document.querySelector("#contenedorPeliculas").innerHTML = "";
 
-		/*//////////////////////////////////
-	B) Porcentaje +12
-	//////////////////////////////////*/
-
-		let total = peliculasGlobal.length;
-		let mayores12 = 0;
-
-		for (let pelicula of peliculasGlobal) {
-			let categoriaEncontrada = null;
-			for (let categoria of categoriasGlobal) {
-				if (categoria.id == pelicula.idCategoria) {
-					categoriaEncontrada = categoria;
-					break;
-				}
-			}
-			if (categoriaEncontrada && categoriaEncontrada.edad_requerida >= 12) {
-				mayores12++;
-			}
-		}
-
-		let porcentajeMayores = ((mayores12 * 100) / total).toFixed(2);
-		let porcentajeResto = (100 - porcentajeMayores).toFixed(2);
-
-		mostrarPor.innerHTML = `
-            <ion-card-header>
-                <ion-card-title class="ion-text-center">Porcentaje por Edad</ion-card-title>
-            </ion-card-header>
-            <ion-card-content>
-                <p class='ion-text-center'>Aptas +12: ${porcentajeMayores}%</p>
-                <p class='ion-text-center'>Menores de 12: ${porcentajeResto}%</p>
-            </ion-card-content>
-        `;
+		ocultarPaginas();
+		homepage.style.display = "block"; 
+		mostrarMensaje("Logout exitoso");
+		ruteo.push("/");
 	}
 }
 
-async function agregarPelicula() {
-	let categoria = document.querySelector("#slcCategoria").value;
-	let nombre = document.querySelector("#txtNombrePelicula").value;
-	let fecha = document.querySelector("#txtFecha").value;
-	let comentario = document.querySelector("#txtComentario").value;
-
-	if (!categoria || !nombre || !fecha || !comentario) {
-		mostrarMensaje("Revisar que todos los campos esten completos.");
-		return;
-	}
-
-	//Voy a guardar la fecha de hoy y la seleccionada para compararla.
-	let hoy = new Date();
-	let fechaSeleccionada = new Date(fecha);
-
-	if (fechaSeleccionada > hoy) {
-		mostrarMensaje("La fecha no puede ser futura");
-		return;
-	}
-	//Pasando las validaciones de campos y fecha ya podemos hacer el try/catch
-	try {
-		let token = localStorage.getItem("token");
-
-		//Aqui voy a Enviar el comentario al GenAI
-		let responseIA = await fetch(`${urlBase}/genai`, {
-			method: "POST",
-			headers: {
-				"Content-Type": "application/json",
-				Authorization: `Bearer ${token}`,
-			},
-			body: JSON.stringify({
-				prompt: comentario,
-			}),
-		});
-		let dataIA = await responseIA.json();
-		if (!responseIA.ok) {
-			mostrarMensaje(dataIA.mensaje || "No se pudo analizar el comentario correctamente.");
-			return;
-		}
-		// Si es Negativo voy a arrojar el mensaje de que no puedo registrarla
-		//Para ello agarro el sentiment que es donde me saldrá si es "Negativo", "Neutro" o "Positivo"
-		if (dataIA.sentiment === "Negativo") {
-			mostrarMensaje("No se pueden registrar peliculas con comentarios NEGATIVOS!!!!");
-			return;
-		}
-
-		//Y para el resto de los casos, si es neutro o positivo, agrego!
-		let response = await fetch(`${urlBase}/peliculas`, {
-			method: "POST",
-			headers: {
-				"Content-Type": "application/json",
-				Authorization: `Bearer ${token}`,
-			},
-			body: JSON.stringify({
-				idCategoria: categoria,
-				nombre: nombre,
-				fecha: fecha,
-				/*comentario: comentario 
-				la letra habla de que el Comentario "No Forma aprte del registro."*/
-			}),
-		});
-
-		let data = await response.json();
-
-		if (response.ok) {
-			mostrarMensaje("Película agregada correctamente");
-			ruteo.push("/");
-		} else {
-			mostrarMensaje(data.mensaje || "Error al agregar");
-		}
-	} catch (error) {
-		mostrarMensaje("Error de conexión");
-	}
-}
+// #endregion
+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// #region Navegar
 
 async function navegar(evt) {
 	let paginaDestino = evt.detail.to;
@@ -420,6 +237,80 @@ async function navegar(evt) {
 		default:
 			homepage.style.display = "block";
 			break;
+	}
+}
+// #endregion
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// #region Peliculas
+
+async function agregarPelicula() {
+	let categoria = document.querySelector("#slcCategoria").value;
+	let nombre = document.querySelector("#txtNombrePelicula").value;
+	let fecha = document.querySelector("#txtFecha").value;
+	let comentario = document.querySelector("#txtComentario").value;
+
+	if (!categoria || !nombre || !fecha || !comentario) {
+		mostrarMensaje("Revisar que todos los campos esten completos.");
+		return;
+	}
+
+	//Voy a guardar la fecha de hoy y la seleccionada para compararla.
+	let hoy = new Date();
+	let fechaSeleccionada = new Date(fecha);
+
+	if (fechaSeleccionada > hoy) {
+		mostrarMensaje("La fecha no puede ser futura");
+		return;
+	}
+	try {
+		let token = localStorage.getItem("token");
+
+		//Aqui voy a Enviar el comentario al GenAI
+		let responseIA = await fetch(`${urlBase}/genai`, {
+			method: "POST",
+			headers: {
+				"Content-Type": "application/json",
+				Authorization: `Bearer ${token}`,
+			},
+			body: JSON.stringify({
+				prompt: comentario,
+			}),
+		});
+		let dataIA = await responseIA.json();
+		if (!responseIA.ok) {
+			mostrarMensaje(dataIA.mensaje || "No se pudo analizar el comentario correctamente.");
+			return;
+		}
+		// Si es Negativo voy a arrojar el mensaje de que no puedo registrarla
+		//Para ello agarro el sentiment que es donde me saldrá si es "Negativo", "Neutro" o "Positivo"
+		if (dataIA.sentiment === "Negativo") {
+			mostrarMensaje("No se pueden registrar peliculas con comentarios NEGATIVOS!!!!");
+			return;
+		}
+
+		//Y para el resto de los casos, si es neutro o positivo, agrego!
+		let response = await fetch(`${urlBase}/peliculas`, {
+			method: "POST",
+			headers: {
+				"Content-Type": "application/json",
+				Authorization: `Bearer ${token}`,
+			},
+			body: JSON.stringify({
+				idCategoria: categoria,
+				nombre: nombre,
+				fecha: fecha,
+			}),
+		});
+		let data = await response.json();
+
+		if (response.ok) {
+			mostrarMensaje("Película agregada correctamente");
+			ruteo.push("/");
+		} else {
+			mostrarMensaje(data.mensaje || "Error al agregar");
+		}
+	} catch (error) {
+		mostrarMensaje("Error de conexión");
 	}
 }
 
@@ -532,78 +423,7 @@ function filtrarPeliculas() {
 	mostrarListado(filtradas);
 }
 
-//Quiero que al hacer logout, me limpie el local storage y me pushee al login
-function logout() {
-	let token = localStorage.getItem("token");
-	if (!token) {
-		console.log("test");
-		mostrarMensaje("Usuario no logueado");
-	} else {
-		//Borramos los datos de la sesion
-		localStorage.removeItem("token");
-		localStorage.removeItem("usuario");
-		token = null;
-		//La lista de pelicula la limpiamos y vaciamos el contoenedor de peliculas
-		peliculasGlobal = [];
-		document.querySelector("#contenedorPeliculas").innerHTML = "";
 
-		ocultarPaginas();
-		homepage.style.display = "block"; // Tenemos que mostrar la Pagina Principal, porque hacemos logout y ocultamos todo.
-		//Y nos vamos a la Pagina Principal
-		mostrarMensaje("Logout exitoso");
-		ruteo.push("/");
-	}
-}
-
-/*FUNCIONES GENERICAS*/
-function ocultarPaginas() {
-	let paginas = document.querySelectorAll(".ion-page");
-
-	if (map) {
-		map.remove();
-		map = null;
-	}
-
-	for (let i = 1; i < paginas.length; i++) {
-		paginas[i].style.display = "none";
-	}
-
-	// OCULTAR BOTONES DE MENU SI CORRESPONDE
-	let token = localStorage.getItem("token");
-	if (token) {
-		document.querySelectorAll(".ocultarLogout").forEach((e) => {
-			e.style.display = "block";
-		});
-		document.querySelectorAll(".ocultarLogin").forEach((e) => {
-			e.style.display = "none";
-		});
-	} else {
-		document.querySelectorAll(".ocultarLogout").forEach((e) => {
-			e.style.display = "none";
-		});
-		document.querySelectorAll(".ocultarLogin").forEach((e) => {
-			e.style.display = "block";
-		});
-	}
-}
-
-let toast;
-async function mostrarMensaje(mensaje) {
-	// Agrego if Para borrar Multiples mensages que se muestran si se hacen mensages antes del tiempo.
-
-	if (toast) {
-		await toast.dismiss();
-	}
-
-	toast = await document.createElement("ion-toast");
-
-	toast.duration = 1500;
-	toast.message = mensaje;
-	toast.position = "top";
-
-	document.body.append(toast);
-	await toast.present();
-}
 
 async function mostrarEmoji(codigo) {
 	try {
@@ -641,6 +461,137 @@ async function mostrarEmoji(codigo) {
 	}
 }
 
+
+// #endregion
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// #region Cargas
+/*Funcion para cargar los Paises en el REGISTRO, para crear el select */
+async function cargarPaises() {
+	let response = await fetch(`${urlBase}/paises`);
+	let data = await response.json();
+
+	let select = document.querySelector("#slcPais");
+	select.innerHTML = "";
+
+	for (let p of data.paises) {
+		let option = document.createElement("ion-select-option");
+		option.value = p.id;
+		option.textContent = p.nombre;
+		select.appendChild(option);
+	}
+}async function cargarCategorias() {
+	try {
+		let miToken = localStorage.getItem("token");
+		let response = await fetch(`${urlBase}/categorias`, {
+			method: "GET",
+			headers: {
+				Authorization: `Bearer ${miToken}`,
+			},
+		});
+
+		let data = await response.json();
+
+		if (response.ok) {
+			console.log(`Funciono la Carga de Categorias: `);
+			console.log(data.categorias);
+			categoriasGlobal = data.categorias; //Modifico para Estadistica y tener guardada la categoria.
+
+			let select = document.querySelector("#slcCategoria");
+			select.innerHTML = "";
+
+			for (let c of data.categorias) {
+				let option = document.createElement("ion-select-option");
+				option.value = c.id;
+				option.textContent = c.emoji + " " + c.nombre;
+				select.appendChild(option);
+			}
+		} else {
+			console.log("Categorias    No Autorizado")
+			mostrarMensaje(data.mensaje || "No autorizado");
+		}
+	} catch (error) {
+		console.error(error);
+		mostrarMensaje("Error de conexión");
+	}
+}
+
+function cargarEstadisticas() {
+	let mostrarCat = document.querySelector("#mostrarCategorias");
+	let mostrarPor = document.querySelector("#mostrarPorcentaje");
+
+	// Aca Limpiamos los contenedores para que no nos de errores
+	// de Mostrear algo y mostrar otra cosa.
+	mostrarCat.innerHTML = "";
+	mostrarPor.innerHTML = "";
+
+	//peliculasGlobal = [];   // Esto es para testing cuando viene sin peliculas.
+	mostrarCat.innerHTML += `
+        <ion-card-header>
+            <ion-card-title class="ion-text-center">Películas por Categoría</ion-card-title>
+        </ion-card-header>
+        <ion-card-content id="contenidoCat">
+        </ion-card-content>`;
+
+	let contenidoCat = document.querySelector("#contenidoCat");
+
+	if (peliculasGlobal.length === 0) {
+		contenidoCat.innerHTML = "<p class='ion-text-center'>No hay películas registradas</p>";
+
+		// Titulo de Porcentaje Para Cuando Mensajes estan vacios
+		mostrarPor.innerHTML += `<h2 class="ion-text-center">Porcentaje por Edad</h2>`;
+		mostrarPor.innerHTML += "<p class='ion-text-center'>No hay datos para calcular porcentajes</p>";
+	} else {
+	/*//////////////////////////////////
+	B) Cantidad por Categoria
+	///////////////////////////////////*/
+
+		for (let categoria of categoriasGlobal) {
+			let cantidad = 0;
+			for (let pelicula of peliculasGlobal) {
+				if (pelicula.idCategoria == categoria.id) {
+					cantidad++;
+				}
+			}
+			contenidoCat.innerHTML += `<p class='ion-text-center'>${categoria.emoji} ${categoria.nombre}: ${cantidad}</p>`;
+		}
+	/*//////////////////////////////////
+	B) Porcentaje +12
+	//////////////////////////////////*/
+
+		let total = peliculasGlobal.length;
+		let mayores12 = 0;
+
+		for (let pelicula of peliculasGlobal) {
+			let categoriaEncontrada = null;
+			for (let categoria of categoriasGlobal) {
+				if (categoria.id == pelicula.idCategoria) {
+					categoriaEncontrada = categoria;
+					break;
+				}
+			}
+			if (categoriaEncontrada && categoriaEncontrada.edad_requerida >= 12) {
+				mayores12++;
+			}
+		}
+
+		let porcentajeMayores = ((mayores12 * 100) / total).toFixed(2);
+		let porcentajeResto = (100 - porcentajeMayores).toFixed(2);
+
+		mostrarPor.innerHTML = `
+            <ion-card-header>
+                <ion-card-title class="ion-text-center">Porcentaje por Edad</ion-card-title>
+            </ion-card-header>
+            <ion-card-content>
+                <p class='ion-text-center'>Aptas +12: ${porcentajeMayores}%</p>
+                <p class='ion-text-center'>Menores de 12: ${porcentajeResto}%</p>
+            </ion-card-content>
+        `;
+	}
+}
+
+// #endregion
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+//#region Mapa
 // . Mapa de usuarios por país: se deberán mostrar en un mapa 10 markers, cada uno
 // con un tooltip que muestre la cantidad de personas registradas en la aplicación que
 // son de ese país
@@ -703,7 +654,54 @@ async function obtenerUsuariosPorPais(id) {
 		mostrarMensaje("Error al obtener paises de usuarios");
 	}
 }
+//#endregion
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+//#region Funciones Repetibles
+async function mostrarMensaje(mensaje) {
+	// Agrego if Para borrar Multiples mensages que se muestran si se hacen mensages antes del tiempo.
+	if (toast) {
+		await toast.dismiss();
+	}
 
+	toast = document.createElement("ion-toast");
+
+	toast.duration = 1500;
+	toast.message = mensaje;
+	toast.position = "top";
+
+	document.body.append(toast);
+	await toast.present();
+}
+
+function ocultarPaginas() {
+	let paginas = document.querySelectorAll(".ion-page");
+	if (map) {
+		map.remove();
+		map = null;
+	}
+
+	for (let i = 1; i < paginas.length; i++) {
+		paginas[i].style.display = "none";
+	}
+
+	// OCULTAR BOTONES DE MENU SI CORRESPONDE
+	let token = localStorage.getItem("token");
+	if (token) {
+		document.querySelectorAll(".ocultarLogout").forEach((e) => {
+			e.style.display = "block";
+		});
+		document.querySelectorAll(".ocultarLogin").forEach((e) => {
+			e.style.display = "none";
+		});
+	} else {
+		document.querySelectorAll(".ocultarLogout").forEach((e) => {
+			e.style.display = "none";
+		});
+		document.querySelectorAll(".ocultarLogin").forEach((e) => {
+			e.style.display = "block";
+		});
+	}
+}
 
 
 function getHeaders() {
@@ -712,3 +710,4 @@ function getHeaders() {
         "Authorization": `Bearer ${localStorage.getItem("token")}`
     };
 }
+//#endregion
