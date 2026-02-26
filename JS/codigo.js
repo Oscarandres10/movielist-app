@@ -430,39 +430,6 @@ function filtrarPeliculas() {
 	mostrarListado(filtradas);
 }
 
-/* function mostrarEmoji(codigo) {
-	try {
-		//let token = localStorage.getItem("token");
-
-		let response = fetch(`${urlBase}/categorias`, {
-			method: "GET",
-			headers: getHeaders(),
-		});
-
-		let data = response.json();
-
-		if (response.ok) {
-			if (data.categorias.length > 0) {
-				let catBuscada = false;
-				let x = 0;
-				while (x < data.categorias.length && !catBuscada) {
-					if (data.categorias[x].id === codigo) {
-						catBuscada = true;
-						return data.categorias[x].nombre + " " + data.categorias[x].emoji;
-					}
-					x++;
-				}
-			} else {
-				return "NO hay Categorias disponibles";
-			}
-		} else {
-			console.log("ERROR");
-		}
-	} catch (error) {
-		mostrarMensaje("Error catch");
-	}
-} */
-
 function mostrarEmoji(codigo) {
 	// Cambio para Variable Global Que la actualizamos al Inicio()
 
@@ -506,8 +473,8 @@ async function cargarCategorias() {
 		let data = await response.json();
 
 		if (response.ok) {
-			console.log(`Funciono la Carga de Categorias: `);
-			console.log(data.categorias);
+			//console.log(`Funciono la Carga de Categorias: `);
+			//console.log(data.categorias);
 			categoriasGlobal = data.categorias; //Modifico para Estadistica y tener guardada la categoria.
 
 			let select = document.querySelector("#slcCategoria");
@@ -529,19 +496,6 @@ async function cargarCategorias() {
 	}
 }
 
-/*
-function cargarCategorias() {
-	let select = document.querySelector("#slcCategoria");
-	select.innerHTML = "";
-
-	for (let c of categoriasGlobal) {
-		let option = document.createElement("ion-select-option");
-		option.value = c.id;
-		option.textContent = c.emoji + " " + c.nombre;
-		select.appendChild(option);
-	}
-} */
-
 function cargarEstadisticas() {
 	let mostrarCat = document.querySelector("#mostrarCategorias");
 	let mostrarPor = document.querySelector("#mostrarPorcentaje");
@@ -553,11 +507,11 @@ function cargarEstadisticas() {
 
 	//peliculasGlobal = [];   // Esto es para testing cuando viene sin peliculas.
 	mostrarCat.innerHTML += `
-        <ion-card-header>
-            <ion-card-title class="ion-text-center">Películas por Categoría</ion-card-title>
-        </ion-card-header>
-        <ion-card-content id="contenidoCat">
-        </ion-card-content>`;
+	<ion-card-header>
+	<ion-card-title class="ion-text-center">Películas por Categoría</ion-card-title>
+	</ion-card-header>
+	<ion-card-content id="contenidoCat">
+	</ion-card-content>`;
 
 	let contenidoCat = document.querySelector("#contenidoCat");
 
@@ -569,8 +523,8 @@ function cargarEstadisticas() {
 		mostrarPor.innerHTML += "<p class='ion-text-center'>No hay datos para calcular porcentajes</p>";
 	} else {
 		/*//////////////////////////////////
-	B) Cantidad por Categoria
-	///////////////////////////////////*/
+		B) Cantidad por Categoria
+		///////////////////////////////////*/
 
 		for (let categoria of categoriasGlobal) {
 			let cantidad = 0;
@@ -582,8 +536,8 @@ function cargarEstadisticas() {
 			contenidoCat.innerHTML += `<p class='ion-text-center'>${categoria.emoji} ${categoria.nombre}: ${cantidad}</p>`;
 		}
 		/*//////////////////////////////////
-	B) Porcentaje +12
-	//////////////////////////////////*/
+		B) Porcentaje +12
+		//////////////////////////////////*/
 
 		let total = peliculasGlobal.length;
 		let mayores12 = 0;
@@ -606,13 +560,13 @@ function cargarEstadisticas() {
 
 		mostrarPor.innerHTML = `
             <ion-card-header>
-                <ion-card-title class="ion-text-center">Porcentaje por Edad</ion-card-title>
+		<ion-card-title class="ion-text-center">Porcentaje por Edad</ion-card-title>
             </ion-card-header>
             <ion-card-content>
-                <p class='ion-text-center'>Aptas +12: ${porcentajeMayores}%</p>
-                <p class='ion-text-center'>Menores de 12: ${porcentajeResto}%</p>
+		<p class='ion-text-center'>Aptas +12: ${porcentajeMayores}%</p>
+		<p class='ion-text-center'>Menores de 12: ${porcentajeResto}%</p>
             </ion-card-content>
-        `;
+		`;
 	}
 }
 
@@ -737,4 +691,53 @@ function getHeaders() {
 		Authorization: `Bearer ${elToken}`,
 	};
 }
+//#endregion
+
+//#region Codigo Viejo Cambios de Funciones
+/*
+function cargarCategorias() {
+	let select = document.querySelector("#slcCategoria");
+	select.innerHTML = "";
+
+	for (let c of categoriasGlobal) {
+		let option = document.createElement("ion-select-option");
+		option.value = c.id;
+		option.textContent = c.emoji + " " + c.nombre;
+		select.appendChild(option);
+	}
+} */
+
+/* function mostrarEmoji(codigo) {
+	try {
+		//let token = localStorage.getItem("token");
+
+		let response = fetch(`${urlBase}/categorias`, {
+			method: "GET",
+			headers: getHeaders(),
+		});
+
+		let data = response.json();
+
+		if (response.ok) {
+			if (data.categorias.length > 0) {
+				let catBuscada = false;
+				let x = 0;
+				while (x < data.categorias.length && !catBuscada) {
+					if (data.categorias[x].id === codigo) {
+						catBuscada = true;
+						return data.categorias[x].nombre + " " + data.categorias[x].emoji;
+					}
+					x++;
+				}
+			} else {
+				return "NO hay Categorias disponibles";
+			}
+		} else {
+			console.log("ERROR");
+		}
+	} catch (error) {
+		mostrarMensaje("Error catch");
+	}
+} */
+
 //#endregion
