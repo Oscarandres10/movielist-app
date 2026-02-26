@@ -217,27 +217,10 @@ async function navegar(evt) {
 				await cargarCategorias(); // 🔥 necesario
 				await obtenerPeliculas(); // 🔥 necesario
 
-				setTimeout(() => {
-					cargarEstadisticas();
-				}, 300);
+				cargarEstadisticas();
 			}
 			break;
-		/*
-			case "/estadistica":
-			if (!token && !usuario) {
-				mostrarMensaje("Para ver las Estadisticas debes estar logueado. Redirigiendo a Login");
-				ruteo.push("/login"); // Redirigiendo a Login Page.
-			} else {
-				document.querySelector("#page-estadistica").style.display = "block";
-				cargarCategorias(); // 🔥 necesario
-				await obtenerPeliculas(); // 🔥 necesario
 
-				setTimeout(() => {
-					cargarEstadisticas();
-				}, 300);
-			}
-			break;
-*/
 		case "/mapa":
 			if (!token && !usuario) {
 				mostrarMensaje("Para ver el Mapa debes estar logueado. Redirigiendo a Login");
@@ -694,50 +677,5 @@ function getHeaders() {
 //#endregion
 
 //#region Codigo Viejo Cambios de Funciones
-/*
-function cargarCategorias() {
-	let select = document.querySelector("#slcCategoria");
-	select.innerHTML = "";
-
-	for (let c of categoriasGlobal) {
-		let option = document.createElement("ion-select-option");
-		option.value = c.id;
-		option.textContent = c.emoji + " " + c.nombre;
-		select.appendChild(option);
-	}
-} */
-
-/* function mostrarEmoji(codigo) {
-	try {
-		//let token = localStorage.getItem("token");
-
-		let response = fetch(`${urlBase}/categorias`, {
-			method: "GET",
-			headers: getHeaders(),
-		});
-
-		let data = response.json();
-
-		if (response.ok) {
-			if (data.categorias.length > 0) {
-				let catBuscada = false;
-				let x = 0;
-				while (x < data.categorias.length && !catBuscada) {
-					if (data.categorias[x].id === codigo) {
-						catBuscada = true;
-						return data.categorias[x].nombre + " " + data.categorias[x].emoji;
-					}
-					x++;
-				}
-			} else {
-				return "NO hay Categorias disponibles";
-			}
-		} else {
-			console.log("ERROR");
-		}
-	} catch (error) {
-		mostrarMensaje("Error catch");
-	}
-} */
 
 //#endregion
