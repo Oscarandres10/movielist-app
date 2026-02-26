@@ -28,19 +28,15 @@ async function inicio() {
 		if (response.ok) {
 			let data = await response.json();
 			categoriasGlobal = data.categorias;
-			token = tokenViejo;
 
-			console.log("Token Actualizado");
+			console.log("Token es Valido");
 
-			setTimeout(() => {
+			/* setTimeout(() => {
 				ruteo.push("/");
-			}, 50);
+			}, 50); */
 		} else {
 			console.warn("Token expirado, redirigiendo a login.");
-			localStorage.removeItem("token");
-			localStorage.removeItem("usuario");
-			token = null;
-			ruteo.push("/login");
+			logout(); // Envio al logout para no repetir codigo, ya que hace lo mismo.
 		}
 	} catch (error) {
 		console.error(error);
@@ -136,7 +132,7 @@ async function registro() {
 }
 
 function logout() {
-	let token = localStorage.getItem("token");
+	//let token = localStorage.getItem("token");
 	if (!token) {
 		console.log("test");
 		mostrarMensaje("Usuario no logueado");
