@@ -213,8 +213,8 @@ async function navegar(evt) {
 				ruteo.push("/login"); // Redirigiendo a Login Page.
 			} else {
 				document.querySelector("#page-estadistica").style.display = "block";
-				await cargarCategorias(); // 🔥 necesario
-				await obtenerPeliculas(); // 🔥 necesario
+				await cargarCategorias();
+				await obtenerPeliculas();
 
 				cargarEstadisticas();
 			}
@@ -325,29 +325,32 @@ async function obtenerPeliculas() {
 }
 
 async function mostrarListado(peliculas) {
-	let contenedor = document.querySelector("#contenedorPeliculas");
-	contenedor.innerHTML = "";
+	let mostrarPelis = document.querySelector("#contenedorPeliculas");
+	let htmlCreado = "";
 
 	if (peliculas.length === 0) {
-		contenedor.innerHTML = "<p>No hay películas para mostrar.</p>";
+		mostrarPelis.innerHTML = "<p>No hay películas para mostrar.</p>";
 	} else {
 		for (let p of peliculas) {
-			contenedor.innerHTML += `
+			htmlCreado += `
             <ion-card>
                 <ion-card-header>
                     <ion-card-title>${p.nombre}</ion-card-title>
                 </ion-card-header>
+
                 <ion-card-content>
                     Fecha de Estreno: ${p.fechaEstreno}<br>
                     Categoria: ${await mostrarEmoji(p.idCategoria)}<br>
-                </ion-card-content>
-                <ion-button expand="block" color="danger" class="eliminarPeli" data-id="${p.id}">
-                    Eliminar
-                </ion-button>
+                
+			<ion-button expand="block" color="danger" class="eliminarPeli" data-id="${p.id}">
+				Eliminar
+			</ion-button>
+		    </ion-card-content>
             </ion-card>
         `;
 		}
-		let losBotones = contenedor.querySelectorAll(".eliminarPeli");
+		mostrarPelis.innerHTML = htmlCreado;
+		let losBotones = mostrarPelis.querySelectorAll(".eliminarPeli");
 
 		for (let btn of losBotones) {
 			btn.addEventListener("click", () => {

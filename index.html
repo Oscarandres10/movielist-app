@@ -101,14 +101,11 @@
 					<h1>Tu MovieList</h1>
 				</ion-content> -->
 				<ion-content class="ion-padding">
-						<div class="ion-display-flex ion-justify-content-center" style="min-height: 100%;">
-							
-							<div style="width: 100%; max-width: 400px;">
-							
-								<h1 class="ion-text-center">Tu MovieList</h1>
-							
-							</div>
+					<div class="ion-display-flex ion-justify-content-center" style="min-height: 100%">
+						<div style="width: 100%; max-width: 400px">
+							<h1 class="ion-text-center">Tu MovieList</h1>
 						</div>
+					</div>
 				</ion-content>
 			</ion-page>
 
@@ -130,26 +127,32 @@
 					</div>
 				</ion-content> -->
 
-					<ion-content class="ion-padding">
-						<div class="ion-display-flex ion-justify-content-center" style="min-height: 100%;">
-							
-							<div style="width: 100%; max-width: 400px;">
-							
-								<h2 class="ion-text-center">Login</h2>
+				<ion-content class="ion-padding">
+					<div class="ion-display-flex ion-justify-content-center" style="min-height: 100%">
+						<div style="width: 100%; max-width: 400px">
+							<h2 class="ion-text-center">Login</h2>
 
-								<ion-list lines="none">
-									<ion-input label="Usuario" label-placement="floating" fill="outline" id="txtNombreUsuario" class="ion-margin-bottom"></ion-input>
-									<ion-input label="Password" label-placement="floating" fill="outline" id="txtPassword" type="password"></ion-input>
-								</ion-list>
+							<ion-list lines="none">
+								<ion-input
+									label="Usuario"
+									label-placement="floating"
+									fill="outline"
+									id="txtNombreUsuario"
+									class="ion-margin-bottom"
+								></ion-input>
+								<ion-input
+									label="Password"
+									label-placement="floating"
+									fill="outline"
+									id="txtPassword"
+									type="password"
+								></ion-input>
+							</ion-list>
 
-								<ion-button expand="block" id="btnLogin" class="ion-margin-top">
-									Login
-								</ion-button>
-							
-							</div>
+							<ion-button expand="block" id="btnLogin" class="ion-margin-top"> Login </ion-button>
 						</div>
-					</ion-content>
-				
+					</div>
+				</ion-content>
 			</ion-page>
 
 			<!-- REGISTRO -->
@@ -164,14 +167,32 @@
 				</ion-header>
 
 				<ion-content class="ion-padding">
-					<div class="ion-display-flex ion-justify-content-center" style="min-height: 100%;">
-						<div style="width: 100%; max-width: 400px;">
-							
+					<div class="ion-display-flex ion-justify-content-center" style="min-height: 100%">
+						<div style="width: 100%; max-width: 400px">
 							<h1 class="ion-text-center">Registro</h1>
-							<ion-input label="Nombre de usuario"  label-placement="floating" fill="outline" id="txtRegUsuario" class="ion-margin-bottom"></ion-input>
-							<ion-input label="Password"  label-placement="floating" fill="outline"  type="password" id="txtRegPassword" class="ion-margin-bottom"></ion-input>
-							<ion-select label="País"  label-placement="floating" fill="outline" id="slcPais" class="ion-margin-bottom"></ion-select>
-							<ion-button  expand="block" id="btnRegistro" class="ion-margin-top">Registrarse</ion-button>
+							<ion-input
+								label="Nombre de usuario"
+								label-placement="floating"
+								fill="outline"
+								id="txtRegUsuario"
+								class="ion-margin-bottom"
+							></ion-input>
+							<ion-input
+								label="Password"
+								label-placement="floating"
+								fill="outline"
+								type="password"
+								id="txtRegPassword"
+								class="ion-margin-bottom"
+							></ion-input>
+							<ion-select
+								label="País"
+								label-placement="floating"
+								fill="outline"
+								id="slcPais"
+								class="ion-margin-bottom"
+							></ion-select>
+							<ion-button expand="block" id="btnRegistro" class="ion-margin-top">Registrarse</ion-button>
 						</div>
 					</div>
 				</ion-content>
@@ -189,10 +210,10 @@
 				</ion-header>
 
 				<ion-content class="ion-padding">
-					<div class="ion-display-flex ion-justify-content-center" style="min-height: 100%;">
-						<div style="width: 100%; max-width: 400px;">
+					<div class="ion-display-flex ion-justify-content-center" style="min-height: 100%">
+						<div style="width: 100%; max-width: 400px">
 							<!-- <ion-list> -->
-								<!-- <ion-item>
+							<!-- <ion-item>
 									<ion-select label="Categoría" id="slcCategoria"></ion-select>
 								</ion-item>
 								<ion-item>
@@ -201,7 +222,7 @@
 								<ion-item>
 									<ion-datetime id="txtFecha" presentation="date"></ion-datetime>
 									 --><!-- Elimine max="" en ion-datetime por el error que daba en console. -->
-								<!-- </ion-item>
+							<!-- </ion-item>
 								<ion-item>
 									<ion-textarea label="Comentario" id="txtComentario"></ion-textarea>
 								</ion-item>
@@ -212,26 +233,38 @@
 							<h2 class="ion-text-center">Nueva Película</h2>
 
 							<div class="ion-margin-bottom">
-								<ion-select label="Categoría" label-placement="floating" fill="outline" id="slcCategoria">
-								</ion-select>
+								<ion-select label="Categoría" label-placement="floating" fill="outline" id="slcCategoria"> </ion-select>
 							</div>
 
 							<div class="ion-margin-bottom">
-								<ion-input label="Nombre" label-placement="floating" fill="outline" id="txtNombrePelicula" type="text"></ion-input>
+								<ion-input
+									label="Nombre"
+									label-placement="floating"
+									fill="outline"
+									id="txtNombrePelicula"
+									type="text"
+								></ion-input>
 							</div>
 
 							<div class="ion-margin-bottom">
-								<ion-datetime id="txtFecha" presentation="date" style="border: 1px solid var(--ion-color-light-shade); border-radius: 8px;"></ion-datetime>
+								<ion-datetime
+									id="txtFecha"
+									presentation="date"
+									style="border: 1px solid var(--ion-color-light-shade); border-radius: 8px"
+								></ion-datetime>
 							</div>
 
 							<div class="ion-margin-bottom">
-								<ion-textarea label="Comentario" label-placement="floating" fill="outline" id="txtComentario" rows="3"></ion-textarea>
+								<ion-textarea
+									label="Comentario"
+									label-placement="floating"
+									fill="outline"
+									id="txtComentario"
+									rows="3"
+								></ion-textarea>
 							</div>
 
-							<ion-button id="btnAgregarPelicula" class="ion-margin-top" expand="block"> 
-								Guardar Película 
-							</ion-button>
-												
+							<ion-button id="btnAgregarPelicula" class="ion-margin-top" expand="block"> Guardar Película </ion-button>
 						</div>
 					</div>
 				</ion-content>
@@ -259,7 +292,7 @@
 					</ion-item>
 
 					<!-- CONTENEDOR DEL LISTADO -->
-					<div id="contenedorPeliculas"></div>
+					<div id="contenedorPeliculas" style="margin-bottom: 100px"></div>
 				</ion-content>
 			</ion-page>
 
@@ -274,14 +307,14 @@
 				</ion-header>
 
 				<ion-content>
-					<div class="ion-display-flex ion-justify-content-center" style="min-height: 100%;">
-						<div style="width: 100%; max-width: 400px;">
+					<div class="ion-display-flex ion-justify-content-center" style="min-height: 100%">
+						<div style="width: 100%; max-width: 400px">
 							<!-- SON 2 CATEGORIAS(Espacios de información), OSEA TENGO Q MOSTRAR: -->
 							<!--1°Mostrar las categorías y su cantidad de películas registradas por el usuario -->
-							
+
 							<!-- <div id="mostrarCategorias" class=""></div> -->
 							<ion-card id="mostrarCategorias"></ion-card>
-							
+
 							<!--2°Mostrar porcentaje de películas registradas aptas para mayores de 12 años y para el resto.  -->
 							<ion-card id="mostrarPorcentaje"></ion-card>
 						</div>
@@ -300,8 +333,8 @@
 				</ion-header>
 
 				<ion-content class="ion-padding">
-					<div class="ion-display-flex ion-justify-content-center" style="min-height: 100%;">
-						<div style="width: 100%; max-width: 400px;">
+					<div class="ion-display-flex ion-justify-content-center" style="min-height: 100%">
+						<div style="width: 100%; max-width: 400px">
 							<h2 class="ion-text-center">Usuarios por País</h2>
 							<div id="map" style="height: 300px"></div>
 						</div>
@@ -309,18 +342,15 @@
 				</ion-content>
 			</ion-page>
 
-
-				<ion-footer style="display: block; bottom: 0; position: absolute; z-index: 999;">
-					<ion-toolbar>
-						<p style="text-align: center; font-size: 11px; margin: 0;">
-							-- TDMGenAI Obligatorio --
-							<br> 
-							<br>Nicolas Coelho 353473
-							<br>Oscar Rodriguez 181371
-						</p>
+			<ion-footer style="display: block; bottom: 0; position: absolute; z-index: 999">
+				<ion-toolbar>
+					<p style="text-align: center; font-size: 11px; margin: 0">
+						-- TDMGenAI Obligatorio --
+						<br />
+						<br />Nicolas Coelho 353473 <br />Oscar Rodriguez 181371
+					</p>
 				</ion-toolbar>
 			</ion-footer>
-
 		</ion-app>
 		<ion-toast id="toast"></ion-toast>
 		<script src="JS/codigo.js"></script>
