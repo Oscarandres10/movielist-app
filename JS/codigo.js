@@ -450,8 +450,8 @@ async function cargarCategorias() {
 				select.appendChild(option);
 			}
 		} else {
-			console.log("Categorias    No Autorizado");
-			mostrarMensaje(data.mensaje || "No autorizado");
+			mostrarMensaje("Error de Authenticacion. Redirigiendo...");
+			logout(true);
 		}
 	} catch (error) {
 		console.error(error);
