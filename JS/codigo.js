@@ -575,17 +575,26 @@ async function mostrarMapa() {
 		});
 		let data = await response.json();
 
+		let listadoPopup = [];
+
 		for (let pais of data.paises) {
 			if (!map) return; // Si se apreto un link antes de que termine, salimos.
 
-			let usuarios = await obtenerUsuariosPorPais(pais.id);
+			let tarea = (async () => {
+				let usuarios = await obtenerUsuariosPorPais(pais.id);
 
-			if (!map) return;
+				if (map) {
+					// Si se apreto un link antes de que termine, salimos.
 
-			L.marker([pais.latitud, pais.longitud])
-				.addTo(map)
-				.bindPopup(`<strong>${pais.nombre}</strong><br>Cantidad de usuarios: ${usuarios}`);
+					L.marker([pais.latitud, pais.longitud])
+						.addTo(map)
+						.bindPopup(`<strong>${pais.nombre}</strong><br>Cantidad de usuarios: ${usuarios}`);
+				}
+			})();
+			listadoPopup.push(tarea);
 		}
+
+		await Promise.all(listadoPopup);
 	} catch (error) {
 		if (error.name === "AbortError") return; // En el caso que se navega antes de terminar, no mostramos mensaje de error.
 		console.log("Mapa cancelado");
@@ -596,17 +605,13 @@ async function obtenerUsuariosPorPais(id) {
 	try {
 		let response = await fetch(`${urlBase}/usuariosPorPais/${id}`, {
 			method: "GET",
-			headers: {
-				"Content-Type": "application/json",
-				Authorization: `Bearer ${localStorage.getItem("token")}`,
-			},
+			headers: getHeaders(),
 		});
 		let data = await response.json();
-		if (response.ok) {
+		if (response.ok && data.paises.length > 0 && data.paises) {
 			return data.paises[0].cantidadDeUsuarios;
-		} else {
-			return "NO hay paises disponibles";
 		}
+		return 0; // Devolvemos 0 si no tenemos info.
 	} catch (error) {
 		mostrarMensaje("Error al obtener paises de usuarios");
 	}
