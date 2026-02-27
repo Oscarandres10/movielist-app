@@ -5,7 +5,11 @@ const homepage = document.querySelector("#page-home");
 let categoriasGlobal = [];
 let peliculasGlobal = [];
 let urlBase = "https://movielist.develotion.com";
-//let token = localStorage.getItem("token");  //Eliminamos Token Global para manejarlo directamente de localStorage y evitar problemas de sincronizacion entre paginas.
+
+//let token = localStorage.getItem("token");
+//Eliminamos Token Global para manejarlo directamente de localStorage y evitar problemas de sincronizacion entre paginas.
+// Esto sirce para obtener Única Fuente de Verdad, ya que estamos utilizando el localStorage.
+
 let map;
 let toast;
 inicio();
@@ -15,9 +19,7 @@ agregarEvento();
 async function inicio() {
 	let token = localStorage.getItem("token");
 
-	if (!token) {
-		return;
-	}
+	if (!token) return;
 
 	try {
 		let response = await fetch(`${urlBase}/categorias`, {
@@ -659,10 +661,17 @@ function ocultarPaginas() {
 }
 
 function getHeaders() {
-	let elToken = localStorage.getItem("token");
+	let token = localStorage.getItem("token");
+
+	// Enviamos solo application/json como metodo de seguridad.
+	if (!token) {
+		return { "Content-Type": "application/json" };
+	}
+
+	// Si hay token, enviamos completo con la autorizacion.
 	return {
 		"Content-Type": "application/json",
-		Authorization: `Bearer ${elToken}`,
+		Authorization: `Bearer ${token}`,
 	};
 }
 //#endregion
