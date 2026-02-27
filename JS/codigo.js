@@ -32,12 +32,9 @@ async function inicio() {
 			categoriasGlobal = data.categorias;
 
 			console.log("Token es Valido");
-
-			/* setTimeout(() => {
-				ruteo.push("/");
-			}, 50); */
 		} else {
 			console.warn("Token expirado, redirigiendo a login.");
+
 			// Envio TRUE al logout para que no salte un mensaje si es al inicio.
 			logout(true); // Envio al logout para no repetir codigo, ya que hace lo mismo.
 		}
@@ -452,8 +449,6 @@ async function cargarCategorias() {
 		let data = await response.json();
 
 		if (response.ok) {
-			//console.log(`Funciono la Carga de Categorias: `);
-			//console.log(data.categorias);
 			categoriasGlobal = data.categorias; //Modifico para Estadistica y tener guardada la categoria.
 
 			let select = document.querySelector("#slcCategoria");
