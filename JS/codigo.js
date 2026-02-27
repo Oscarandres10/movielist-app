@@ -277,7 +277,7 @@ async function agregarPelicula() {
 			mostrarMensaje("Película agregada correctamente");
 			ruteo.push("/");
 		} else {
-			mostrarMensaje("Error de Authenticacion. Redirigiendo a Login.");
+			mostrarMensaje("Error de Authenticacion. Redirigiendo...");
 			logout(true);
 		}
 	} catch (error) {
@@ -298,7 +298,7 @@ async function obtenerPeliculas() {
 			peliculasGlobal = data.peliculas;
 			await mostrarListado(peliculasGlobal);
 		} else {
-			mostrarMensaje("Error de Authenticacion. Redirigiendo a Login.");
+			mostrarMensaje("Error de Authenticacion. Redirigiendo...");
 			logout(true);
 		}
 	} catch (error) {
@@ -355,7 +355,8 @@ async function eliminarPelicula(id) {
 			mostrarMensaje("Película eliminada correctamente");
 			await obtenerPeliculas();
 		} else {
-			mostrarMensaje(data.mensaje);
+			mostrarMensaje("Error de Authenticacion. Redirigiendo...");
+			logout(true);
 		}
 	} catch (error) {
 		mostrarMensaje("Error al eliminar película");
@@ -665,83 +666,5 @@ function getHeaders() {
 //#endregion
 
 //#region Codigo Viejo Cambios de Funciones
-/* async function navegar(evt) {
-	let paginaDestino = evt.detail.to;
-	let token = localStorage.getItem("token");
-	let usuario = localStorage.getItem("usuario");
 
-	ocultarPaginas();
-
-	switch (paginaDestino) {
-		case "/login":
-			if (token && usuario) {
-				mostrarMensaje("Ya estás logueado. Redirigiendo a Paginal Principal.");
-				cerrarMenu();
-				ruteo.push("/");
-			} else {
-				document.querySelector("#page-login").style.display = "block";
-			}
-			break;
-
-		case "/registro":
-			if (token && usuario) {
-				mostrarMensaje("Ya estás logueado. Redirigiendo a Paginal Principal.");
-				cerrarMenu();
-				ruteo.push("/");
-			} else {
-				document.querySelector("#page-registro").style.display = "block";
-				cargarPaises();
-			}
-			break;
-
-		case "/agregarPelicula":
-			if (!token && !usuario) {
-				mostrarMensaje("Debes iniciar sesión para agregar una película. Redirigiendo a Login");
-				ruteo.push("/login"); // Redirigiendo a Login Page.
-			} else {
-				document.querySelector("#page-agregarPelicula").style.display = "block";
-				cargarCategorias();
-			}
-			break;
-
-		case "/pelicula":
-			if (!token && !usuario) {
-				mostrarMensaje("Para ver el listado de Peliculas debes estar logueado. Redirigiendo a Login");
-				ruteo.push("/login"); // Redirigiendo a Login Page.
-			} else {
-				document.querySelector("#page-pelicula").style.display = "block";
-				await obtenerPeliculas();
-			}
-			break;
-
-		case "/estadistica":
-			if (!token && !usuario) {
-				mostrarMensaje("Para ver las Estadisticas debes estar logueado. Redirigiendo a Login");
-				ruteo.push("/login"); // Redirigiendo a Login Page.
-			} else {
-				document.querySelector("#page-estadistica").style.display = "block";
-				await cargarCategorias();
-				await obtenerPeliculas();
-
-				cargarEstadisticas();
-			}
-			break;
-
-		case "/mapa":
-			if (!token && !usuario) {
-				mostrarMensaje("Para ver el Mapa debes estar logueado. Redirigiendo a Login");
-				ruteo.push("/login"); // Redirigiendo a Login Page.
-			} else {
-				setTimeout(() => {
-					mostrarMapa();
-				}, 50);
-				document.querySelector("#page-mapa").style.display = "block";
-			}
-			break;
-
-		default:
-			homepage.style.display = "block";
-			break;
-	}
-} */
 //#endregion
