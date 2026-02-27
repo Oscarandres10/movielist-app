@@ -75,7 +75,6 @@ async function login() {
 
 			if (response.ok) {
 				localStorage.setItem("token", data.token);
-				token = data.token;
 				localStorage.setItem("usuario", JSON.stringify(usuario));
 				ruteo.push("/");
 			} else {
@@ -112,7 +111,6 @@ async function registro() {
 
 			if (response.ok) {
 				localStorage.setItem("token", data.token);
-				token = data.token; // Aqui sobreescribo el token con el nuevo
 				localStorage.setItem("usuario", JSON.stringify(usuario));
 				mostrarMensaje("Usuario registrado");
 				ruteo.push("/");
@@ -137,7 +135,6 @@ function logout(estado = false) {
 		//Borramos los datos de la sesion, Vaciamos el el PeliculasGlobal, Mostramos la pagina principal
 		localStorage.removeItem("token");
 		localStorage.removeItem("usuario");
-		token = null;
 
 		peliculasGlobal = [];
 		document.querySelector("#contenedorPeliculas").innerHTML = "";
