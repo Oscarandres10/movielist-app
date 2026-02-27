@@ -418,7 +418,9 @@ function mostrarEmoji(codigo) {
 }
 
 // #endregion
+
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
 // #region Cargas
 /*Funcion para cargar los Paises en el REGISTRO, para crear el select */
 async function cargarPaises() {
@@ -592,7 +594,7 @@ async function mostrarMapa() {
 			listadoPopup.push(tarea);
 		}
 
-		await Promise.all(listadoPopup);
+		await Promise.all(listadoPopup); // Hacemos todas las peticiones de usuarios por pais todas juntas.
 	} catch (error) {
 		if (error.name === "AbortError") return; // En el caso que se navega antes de terminar, no mostramos mensaje de error.
 		console.log("Mapa cancelado");
