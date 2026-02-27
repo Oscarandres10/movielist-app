@@ -5,7 +5,7 @@ const homepage = document.querySelector("#page-home");
 let categoriasGlobal = [];
 let peliculasGlobal = [];
 let urlBase = "https://movielist.develotion.com";
-let token = localStorage.getItem("token");
+//let token = localStorage.getItem("token");  //Eliminamos Token Global para manejarlo directamente de localStorage y evitar problemas de sincronizacion entre paginas.
 let map;
 let toast;
 inicio();
@@ -16,9 +16,6 @@ async function inicio() {
 	let token = localStorage.getItem("token");
 
 	if (!token) {
-		setTimeout(() => {
-			ruteo.push("/");
-		}, 100);
 		return;
 	}
 
@@ -132,6 +129,7 @@ async function registro() {
 }
 
 function logout(estado = false) {
+	let token = localStorage.getItem("token");
 	if (!token) {
 		console.log("test");
 		mostrarMensaje("Usuario no logueado");
@@ -157,7 +155,7 @@ function logout(estado = false) {
 
 async function navegar(evt) {
 	let paginaDestino = evt.detail.to;
-
+	let token = localStorage.getItem("token");
 	let usuario = localStorage.getItem("usuario");
 
 	ocultarPaginas();
@@ -440,12 +438,9 @@ async function cargarPaises() {
 
 async function cargarCategorias() {
 	try {
-		let miToken = localStorage.getItem("token");
 		let response = await fetch(`${urlBase}/categorias`, {
 			method: "GET",
-			headers: {
-				Authorization: `Bearer ${miToken}`,
-			},
+			headers: getHeaders(),
 		});
 
 		let data = await response.json();
@@ -627,7 +622,7 @@ async function mostrarMensaje(mensaje) {
 
 	toast = document.createElement("ion-toast");
 
-	toast.duration = 1500;
+	toast.duration = 3000;
 	toast.message = mensaje;
 	toast.position = "top";
 
@@ -648,6 +643,7 @@ function ocultarPaginas() {
 
 	// OCULTAR BOTONES DE MENU SI CORRESPONDE
 
+	let token = localStorage.getItem("token");
 	if (token) {
 		document.querySelectorAll(".ocultarLogout").forEach((e) => {
 			e.style.display = "block";
@@ -666,7 +662,7 @@ function ocultarPaginas() {
 }
 
 function getHeaders() {
-	let elToken = token || localStorage.getItem("token");
+	let elToken = localStorage.getItem("token");
 	return {
 		"Content-Type": "application/json",
 		Authorization: `Bearer ${elToken}`,
