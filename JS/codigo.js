@@ -33,9 +33,9 @@ async function inicio() {
 
 			console.log("Token es Valido");
 
-			setTimeout(() => {
+			/* setTimeout(() => {
 				ruteo.push("/");
-			}, 50);
+			}, 50); */
 		} else {
 			console.warn("Token expirado, redirigiendo a login.");
 			// Envio TRUE al logout para que no salte un mensaje si es al inicio.
