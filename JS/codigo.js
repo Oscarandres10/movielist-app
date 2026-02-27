@@ -243,7 +243,9 @@ async function agregarPelicula() {
 		//Aqui voy a Enviar el comentario al GenAI
 		let responseIA = await fetch(`${urlBase}/genai`, {
 			method: "POST",
-			headers: getHeaders(),
+			headers: {
+				"Content-Type": "application/json",
+			},
 			body: JSON.stringify({
 				prompt: comentario,
 			}),
@@ -253,6 +255,8 @@ async function agregarPelicula() {
 		if (!responseIA.ok) {
 			mostrarMensaje(dataIA.mensaje || "No se pudo analizar el comentario correctamente.");
 			return;
+		} else {
+			console.log("Respuesta del GenAI:", dataIA);
 		}
 		// Si es Negativo voy a arrojar el mensaje de que no puedo registrarla
 		//Para ello agarro el sentiment que es donde me saldrá si es "Negativo", "Neutro" o "Positivo"
