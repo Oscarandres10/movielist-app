@@ -340,7 +340,7 @@ async function mostrarListado(peliculas) {
 
                 <ion-card-content>
                     Fecha de Estreno: ${p.fechaEstreno}<br>
-                    Categoria: ${await mostrarEmoji(p.idCategoria)}<br>
+                    Categoria: ${mostrarEmoji(p.idCategoria)}<br>
                 
 			<ion-button expand="block" color="danger" class="eliminarPeli" data-id="${p.id}">
 				Eliminar
