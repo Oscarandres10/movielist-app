@@ -164,71 +164,51 @@ async function navegar(evt) {
 
 	ocultarPaginas();
 
+	// Estas son la paginas que requieren estar logueado.
+	let paginasLogueadas = ["/agregarPelicula", "/pelicula", "/estadistica", "/mapa"];
+
+	// Verificamos que las paginas esas sean las elegidas y que no haya token o usuario, y entonces redirigimos.
+	if (paginasLogueadas.includes(paginaDestino) && (!token || !usuario)) {
+		mostrarMensaje("Debes iniciar sesión.  Redirigiendo...");
+		ruteo.push("/login");
+		return;
+	}
+
+	// Ahora en el switch pudimos eliminar la repeticion de if Controlando Usuario y token.
 	switch (paginaDestino) {
 		case "/login":
-			if (token && usuario) {
-				mostrarMensaje("Ya estás logueado. Redirigiendo a Paginal Principal.");
-				cerrarMenu();
-				ruteo.push("/");
-			} else {
-				document.querySelector("#page-login").style.display = "block";
-			}
-			break;
-
 		case "/registro":
 			if (token && usuario) {
-				mostrarMensaje("Ya estás logueado. Redirigiendo a Paginal Principal.");
+				mostrarMensaje("Ya estás logueado.");
 				cerrarMenu();
 				ruteo.push("/");
 			} else {
-				document.querySelector("#page-registro").style.display = "block";
-				cargarPaises();
+				let idPagina = paginaDestino === "/login" ? "#page-login" : "#page-registro";
+				document.querySelector(idPagina).style.display = "block";
+				if (paginaDestino === "/registro") cargarPaises();
 			}
 			break;
 
 		case "/agregarPelicula":
-			if (!token && !usuario) {
-				mostrarMensaje("Debes iniciar sesión para agregar una película. Redirigiendo a Login");
-				ruteo.push("/login"); // Redirigiendo a Login Page.
-			} else {
-				document.querySelector("#page-agregarPelicula").style.display = "block";
-				cargarCategorias();
-			}
+			document.querySelector("#page-agregarPelicula").style.display = "block";
+			cargarCategorias();
 			break;
 
 		case "/pelicula":
-			if (!token && !usuario) {
-				mostrarMensaje("Para ver el listado de Peliculas debes estar logueado. Redirigiendo a Login");
-				ruteo.push("/login"); // Redirigiendo a Login Page.
-			} else {
-				document.querySelector("#page-pelicula").style.display = "block";
-				await obtenerPeliculas();
-			}
+			document.querySelector("#page-pelicula").style.display = "block";
+			await obtenerPeliculas();
 			break;
 
 		case "/estadistica":
-			if (!token && !usuario) {
-				mostrarMensaje("Para ver las Estadisticas debes estar logueado. Redirigiendo a Login");
-				ruteo.push("/login"); // Redirigiendo a Login Page.
-			} else {
-				document.querySelector("#page-estadistica").style.display = "block";
-				await cargarCategorias();
-				await obtenerPeliculas();
-
-				cargarEstadisticas();
-			}
+			document.querySelector("#page-estadistica").style.display = "block";
+			await cargarCategorias();
+			await obtenerPeliculas();
+			cargarEstadisticas();
 			break;
 
 		case "/mapa":
-			if (!token && !usuario) {
-				mostrarMensaje("Para ver el Mapa debes estar logueado. Redirigiendo a Login");
-				ruteo.push("/login"); // Redirigiendo a Login Page.
-			} else {
-				setTimeout(() => {
-					mostrarMapa();
-				}, 50);
-				document.querySelector("#page-mapa").style.display = "block";
-			}
+			document.querySelector("#page-mapa").style.display = "block";
+			setTimeout(() => mostrarMapa(), 50);
 			break;
 
 		default:
@@ -297,7 +277,8 @@ async function agregarPelicula() {
 			mostrarMensaje("Película agregada correctamente");
 			ruteo.push("/");
 		} else {
-			mostrarMensaje(data.mensaje || "Error al agregar");
+			mostrarMensaje("Error de Authenticacion. Redirigiendo a Login.");
+			logout(true);
 		}
 	} catch (error) {
 		mostrarMensaje("Error de conexión");
@@ -317,7 +298,8 @@ async function obtenerPeliculas() {
 			peliculasGlobal = data.peliculas;
 			await mostrarListado(peliculasGlobal);
 		} else {
-			mostrarMensaje(data.mensaje);
+			mostrarMensaje("Error de Authenticacion. Redirigiendo a Login.");
+			logout(true);
 		}
 	} catch (error) {
 		mostrarMensaje("Error al obtener películas");
@@ -683,5 +665,83 @@ function getHeaders() {
 //#endregion
 
 //#region Codigo Viejo Cambios de Funciones
+/* async function navegar(evt) {
+	let paginaDestino = evt.detail.to;
+	let token = localStorage.getItem("token");
+	let usuario = localStorage.getItem("usuario");
 
+	ocultarPaginas();
+
+	switch (paginaDestino) {
+		case "/login":
+			if (token && usuario) {
+				mostrarMensaje("Ya estás logueado. Redirigiendo a Paginal Principal.");
+				cerrarMenu();
+				ruteo.push("/");
+			} else {
+				document.querySelector("#page-login").style.display = "block";
+			}
+			break;
+
+		case "/registro":
+			if (token && usuario) {
+				mostrarMensaje("Ya estás logueado. Redirigiendo a Paginal Principal.");
+				cerrarMenu();
+				ruteo.push("/");
+			} else {
+				document.querySelector("#page-registro").style.display = "block";
+				cargarPaises();
+			}
+			break;
+
+		case "/agregarPelicula":
+			if (!token && !usuario) {
+				mostrarMensaje("Debes iniciar sesión para agregar una película. Redirigiendo a Login");
+				ruteo.push("/login"); // Redirigiendo a Login Page.
+			} else {
+				document.querySelector("#page-agregarPelicula").style.display = "block";
+				cargarCategorias();
+			}
+			break;
+
+		case "/pelicula":
+			if (!token && !usuario) {
+				mostrarMensaje("Para ver el listado de Peliculas debes estar logueado. Redirigiendo a Login");
+				ruteo.push("/login"); // Redirigiendo a Login Page.
+			} else {
+				document.querySelector("#page-pelicula").style.display = "block";
+				await obtenerPeliculas();
+			}
+			break;
+
+		case "/estadistica":
+			if (!token && !usuario) {
+				mostrarMensaje("Para ver las Estadisticas debes estar logueado. Redirigiendo a Login");
+				ruteo.push("/login"); // Redirigiendo a Login Page.
+			} else {
+				document.querySelector("#page-estadistica").style.display = "block";
+				await cargarCategorias();
+				await obtenerPeliculas();
+
+				cargarEstadisticas();
+			}
+			break;
+
+		case "/mapa":
+			if (!token && !usuario) {
+				mostrarMensaje("Para ver el Mapa debes estar logueado. Redirigiendo a Login");
+				ruteo.push("/login"); // Redirigiendo a Login Page.
+			} else {
+				setTimeout(() => {
+					mostrarMapa();
+				}, 50);
+				document.querySelector("#page-mapa").style.display = "block";
+			}
+			break;
+
+		default:
+			homepage.style.display = "block";
+			break;
+	}
+} */
 //#endregion
