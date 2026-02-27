@@ -143,8 +143,12 @@ function logout(estado = false) {
 		document.querySelector("#contenedorPeliculas").innerHTML = "";
 
 		ocultarPaginas();
+
 		homepage.style.display = "block";
-		if (!estado) mostrarMensaje("Logout exitoso"); // muestro mensaje si se realizo logout desde pagin y no por expiracion.
+
+		if (!estado) {
+			mostrarMensaje("Logout exitoso"); // muestro mensaje si se realizo logout desde pagin y no por expiracion.
+		}
 		ruteo.push("/");
 	}
 }
