@@ -77,17 +77,18 @@ async function login() {
 
 			if (response.ok) {
 				localStorage.setItem("token", data.token);
-				localStorage.setItem("usuario", JSON.stringify(usuario));
+				localStorage.setItem("usuario", usuario);
 				ruteo.push("/");
+				mostrarMensaje(`Bienvenido ${usuario}`);
 			} else {
-				mostrarMensaje(data.mensaje || "Usuario o contraseña incorrectos");
 				//SI TIRA ERROR 409 esta correcto, funciona así la API.!!!
+				mostrarMensaje("Error al iniciar sesión");
 			}
 		} else {
 			mostrarMensaje("Datos incorrectos");
 		}
 	} catch (error) {
-		mostrarMensaje("Error!!!!");
+		mostrarMensaje("Error de conexion");
 	}
 }
 
@@ -96,7 +97,7 @@ async function registro() {
 		let usuario = document.querySelector("#txtRegUsuario").value;
 		let password = document.querySelector("#txtRegPassword").value;
 		let pais = document.querySelector("#slcPais").value;
-		console.log(`pais: ${pais}`);
+
 		if (usuario && password && pais) {
 			let response = await fetch(`${urlBase}/usuarios`, {
 				method: "POST",
@@ -113,7 +114,7 @@ async function registro() {
 
 			if (response.ok) {
 				localStorage.setItem("token", data.token);
-				localStorage.setItem("usuario", JSON.stringify(usuario));
+				localStorage.setItem("usuario", usuario);
 				mostrarMensaje("Usuario registrado");
 				ruteo.push("/");
 			} else {
@@ -124,15 +125,15 @@ async function registro() {
 			mostrarMensaje("Tenemos que llenar todos los campos.");
 		}
 	} catch (error) {
-		mostrarMensaje("Error al registrar usuario");
+		mostrarMensaje("Error de conexion");
 	}
 }
 
 function logout(estado = false) {
 	let token = localStorage.getItem("token");
 	if (!token) {
-		console.log("test");
-		mostrarMensaje("Usuario no logueado");
+		ruteo.push("/");
+		return;
 	} else {
 		//Borramos los datos de la sesion, Vaciamos el el PeliculasGlobal, Mostramos la pagina principal
 		localStorage.removeItem("token");
@@ -264,6 +265,7 @@ async function agregarPelicula() {
 			}),
 		});
 		let dataIA = await responseIA.json();
+
 		if (!responseIA.ok) {
 			mostrarMensaje(dataIA.mensaje || "No se pudo analizar el comentario correctamente.");
 			return;
