@@ -417,9 +417,9 @@ function mostrarEmoji(codigo) {
 
 // #endregion
 
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
 // #region Cargas
+
 /*Funcion para cargar los Paises en el REGISTRO, para crear el select */
 async function cargarPaises() {
 	let response = await fetch(`${urlBase}/paises`);
@@ -544,9 +544,7 @@ function cargarEstadisticas() {
 // #endregion
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 //#region Mapa
-// . Mapa de usuarios por país: se deberán mostrar en un mapa 10 markers, cada uno
-// con un tooltip que muestre la cantidad de personas registradas en la aplicación que
-// son de ese país
+
 
 // America del Sur
 //Latitude: -15.0
