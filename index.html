@@ -317,22 +317,81 @@
 			</ion-page>
 
 			<ion-footer style="display: block; bottom: 0; position: absolute; z-index: 999">
-				<ion-toolbar>
-					<p style="text-align: center; font-size: 11px; margin: 0">
-						-- TDMGenAI Obligatorio --
-						<br />
-						<br />Nicolas Coelho 353473 <br />Oscar Rodriguez 181371
-					</p>
-				</ion-toolbar>
-			</ion-footer>
+    <ion-toolbar>
+        <p style="text-align: center; font-size: 11px; margin: 0">
+            -- TDMGenAI Obligatorio --
+            <br />
+            <br />Nicolas Coelho 353473 <br />Oscar Rodriguez 181371
+        </p>
+    </ion-toolbar>
+</ion-footer>
 		</ion-app>
 		<ion-toast id="toast"></ion-toast>
 		<script src="JS/codigo.js"></script>
 		
 		<style>
-			#map {
-				height: 680px;
+			ion-app {
+					
+				--ion-color-primary: #455a64 !important; 
+				--ion-color-primary-rgb: 69, 90, 100 !important;
+				--ion-color-primary-contrast: #ffffff !important;
+				--ion-color-primary-shade: #3d4f58 !important;
+				--ion-color-primary-tint: #586b74 !important;
+
+				--ion-color-success: #2e8b57 !important;
+				--ion-color-warning: #ffb300 !important;
+				--ion-background-color: #f4f5f7 !important;
+
+				--ion-background-color: #f4f5f7 !important;
+    		}
+
+    
+			ion-toolbar {
+				--background: var(--ion-color-primary) !important;
+				--color: var(--ion-color-primary-contrast) !important;
 			}
+
+			ion-card {
+				background: #ffffff !important;
+				border: 1px solid #e0e6ed !important; 
+				border-radius: 12px !important;
+				box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02) !important;
+				margin: 15px  auto !important;
+				max-width: 640px !important;
+			}
+
+			ion-card-title {
+				color: var(--ion-color-primary) !important; 
+				font-weight: bold !important;
+			}
+
+			ion-button {
+				--border-radius: 8px !important;
+    			font-weight: 600 !important;
+			}
+
+			.eliminarPeli {
+				/* Por defecto lo ponemos naranja como pediste */
+				--background: #ffb300 !important;
+				--color: #000000 !important;
+				margin: 10px 0 !important;
+			}
+
+			.eliminarPeli:hover {
+				--color: #e53935 !important; /* Un rojo muy suave solo al pasar el mouse */
+				--border-color: #e53935 !important;
+				--background: #ffb300 !important; 
+			}
+
+
+			#map {
+				height: 350px;
+				margin: 10px;
+				border-radius: 15px;
+				border: 2px solid var(--ion-color-primary);
+				box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+			}
+
 		</style>
 	</body>
 </html>
