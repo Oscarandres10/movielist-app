@@ -575,8 +575,12 @@ async function mostrarMapa() {
 		for (let pais of data.paises) {
 			if (!map) return; // Si se apreto un link antes de que termine, salimos.
 
+
 			let tarea = (async () => {
-				
+				if (!pais.id) {
+					console.warn("Pais no Exite o Falta ID:", pais);
+					return;
+				}
 				let usuarios = await obtenerUsuariosPorPais(pais.id);
 
 				if (map) {
