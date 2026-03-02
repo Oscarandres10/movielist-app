@@ -12,14 +12,18 @@ let urlBase = "https://movielist.develotion.com";
 
 let map;
 let toast;
+let spanUsuario = document.querySelector("#spanUsuario");
 inicio();
 agregarEvento();
 
 // #region ARRANQUE
 async function inicio() {
 	let token = localStorage.getItem("token");
-
+	let usuario = localStorage.getItem("usuario");
+	//ocultarPaginas();
 	if (!token) return;
+
+	spanUsuario.innerHTML = usuario.charAt(0).toUpperCase() + usuario.slice(1);
 
 	try {
 		let response = await fetch(`${urlBase}/categorias`, {
@@ -170,7 +174,8 @@ async function navegar(evt) {
 	// Verificamos que las paginas esas sean las elegidas y que no haya token o usuario, y entonces redirigimos.
 	if (paginasLogueadas.includes(paginaDestino) && (!token || !usuario)) {
 		mostrarMensaje("Debes iniciar sesión.  Redirigiendo...");
-		ruteo.push("/login");
+		setTimeout(() => ruteo.push("/login"), 2000);
+		//ruteo.push("/login");
 		return;
 	}
 
