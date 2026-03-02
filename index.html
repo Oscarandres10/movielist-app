@@ -267,6 +267,13 @@
 						</ion-item>
 						</div>
 
+						
+						 <div class="resumen">
+							<h2 class="resumenTitulo">Resumen</h2>
+							
+							<p class="pResumen">Total de Películas</p>
+							<p class="pResumenNumero" id="totalPeliculas">0</p>
+						</div>
 						<!-- CONTENEDOR DEL LISTADO -->
 						<div id="contenedorPeliculas"></div>
 					</div>
@@ -446,6 +453,39 @@
 			
 			}
 
+
+			.resumen {
+				max-width: 640px;
+				margin: 16px auto;
+				padding: 16px;
+				border-radius: 16px;
+				background: #ffffff;
+				border: 1px solid #e3e8ee;
+				box-shadow: 0 6px 14px rgba(0,0,0,0.05);
+				text-align: center;
+				}
+
+				.resumenTitulo {
+					text-align: left;
+					border-bottom: 2px solid #e3e8ee;
+					padding-bottom: 6px;
+					margin-bottom: 12px;
+					color: #263238;
+					}
+
+				.pResumen {
+				font-size: 13px;
+				color: #8a97a8;
+				margin: 0;
+				letter-spacing: 0.3px;
+				}
+
+				.pResumenNumero {
+				font-size: 42px;
+				font-weight: 700;
+				color: #1f2d3d;
+				margin: 6px 0 0 0;
+				}
 		</style>
 	</body>
 </html>

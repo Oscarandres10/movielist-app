@@ -322,6 +322,15 @@ async function mostrarListado(peliculas) {
 	if (peliculas.length === 0) {
 		mostrarPelis.innerHTML = "<p>No hay películas para mostrar.</p>";
 	} else {
+		document.getElementById("totalPeliculas").innerText = peliculas.length;
+		/* htmlCreado += `<ion-card class="resumen-card">
+							<ion-card-content>
+								<div class="resumen-container">
+								<p class="resumen-label">Total de Películas</p>
+								<h2 class="resumen-numero" id="totalPeliculas">0</h2>
+								</div>
+							</ion-card-content>
+						</ion-card>`; */
 		for (let p of peliculas) {
 			htmlCreado += `
             <ion-card>
