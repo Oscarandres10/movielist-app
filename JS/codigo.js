@@ -82,6 +82,7 @@ async function login() {
 			if (response.ok) {
 				localStorage.setItem("token", data.token);
 				localStorage.setItem("usuario", usuario);
+				spanUsuario.innerHTML = usuario.charAt(0).toUpperCase() + usuario.slice(1);
 				ruteo.push("/");
 				mostrarMensaje(`Bienvenido ${usuario}`);
 			} else {
@@ -119,6 +120,7 @@ async function registro() {
 			if (response.ok) {
 				localStorage.setItem("token", data.token);
 				localStorage.setItem("usuario", usuario);
+				spanUsuario.innerHTML = usuario.charAt(0).toUpperCase() + usuario.slice(1);
 				mostrarMensaje("Usuario registrado");
 				ruteo.push("/");
 			} else {
@@ -142,7 +144,7 @@ function logout(estado = false) {
 		//Borramos los datos de la sesion, Vaciamos el el PeliculasGlobal, Mostramos la pagina principal
 		localStorage.removeItem("token");
 		localStorage.removeItem("usuario");
-
+		spanUsuario.innerHTML = "";
 		peliculasGlobal = [];
 		document.querySelector("#contenedorPeliculas").innerHTML = "";
 
