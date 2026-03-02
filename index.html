@@ -99,7 +99,7 @@
 				</ion-header>
 
 				<ion-content class="ion-padding">
-					<div class="ion-display-flex ion-justify-content-center" style="min-height: 100%">
+					<div class="contenido ion-display-flex ion-justify-content-center">
 						<div style="width: 100%; max-width: 400px">
 							<h1 class="ion-text-center">Tu MovieList</h1>
 							<p class="ocultarLogout">Bienvenido <strong><span id="spanUsuario"></span></strong></p>
@@ -120,8 +120,8 @@
 				</ion-header>
 
 				<ion-content class="ion-padding">
-					<div class="ion-display-flex ion-justify-content-center" style="min-height: 100%">
-						<div style="width: 100%; max-width: 400px">
+					<div class="contenido ion-display-flex ion-justify-content-center">
+						<div style="width: 100%;">
 							<h2 class="ion-text-center">Login</h2>
 
 							<ion-list lines="none">
@@ -159,8 +159,8 @@
 				</ion-header>
 
 				<ion-content class="ion-padding">
-					<div class="ion-display-flex ion-justify-content-center" style="min-height: 100%">
-						<div style="width: 100%; max-width: 400px">
+					<div class="contenido ion-display-flex ion-justify-content-center">
+						<div style="width: 100%;">
 							<h1 class="ion-text-center">Registro</h1>
 							<ion-input
 								label="Nombre de usuario"
@@ -202,46 +202,44 @@
 				</ion-header>
 
 				<ion-content class="ion-padding">
-					<div class="ion-display-flex ion-justify-content-center" style="min-height: 100%;">
-						<div style="width: 100%; max-width: 400px">
-							<h2 class="ion-text-center">Nueva Película</h2>
+					<div class="contenido">
 
-							<div class="ion-margin-bottom">
-								<ion-select label="Categoría" label-placement="floating" fill="outline" id="slcCategoria"> </ion-select>
-							</div>
+						<h2 class="ion-text-center">Nueva Película</h2>
 
-							<div class="ion-margin-bottom">
-								<ion-input
-									label="Nombre"
-									label-placement="floating"
-									fill="outline"
-									id="txtNombrePelicula"
-									type="text"
-								></ion-input>
-							</div>
-
-							<div class="ion-margin-bottom">
-								<ion-datetime
-									id="txtFecha"
-									presentation="date"
-									style="border: 1px solid var(--ion-color-light-shade); border-radius: 8px"
-								></ion-datetime>
-							</div>
-
-							<div class="ion-margin-bottom">
-								<ion-textarea
-									label="Comentario"
-									label-placement="floating"
-									fill="outline"
-									id="txtComentario"
-									rows="3"
-								></ion-textarea>
-							</div>
-
-							<ion-button id="btnAgregarPelicula" class="ion-margin-top" expand="block"> Guardar Película </ion-button>
+						<div class="ion-margin-bottom">
+						<ion-select label="Categoría" label-placement="floating" fill="outline" id="slcCategoria"></ion-select>
 						</div>
+
+						<div class="ion-margin-bottom">
+						<ion-input
+							label="Nombre"
+							label-placement="floating"
+							fill="outline"
+							id="txtNombrePelicula"
+							type="text">
+						</ion-input>
+						</div>
+
+						<div class="calendario ion-margin-bottom">
+						<ion-datetime id="txtFecha" presentation="date"></ion-datetime>
+						</div>
+
+						<div class="ion-margin-bottom">
+						<ion-textarea
+							label="Comentario"
+							label-placement="floating"
+							fill="outline"
+							id="txtComentario"
+							rows="3">
+						</ion-textarea>
+						</div>
+
+						<ion-button id="btnAgregarPelicula" expand="block">
+						Guardar Película
+						</ion-button>
+
 					</div>
-				</ion-content>
+					</ion-content>
 				
 			</ion-page>
 
@@ -257,18 +255,24 @@
 				</ion-header>
 
 				<ion-content class="ion-padding">
-					<!-- FILTRO  con IONIC, para seleccionar todas, ultima semana o mes-->
-					<ion-item>
-						<ion-select id="slcFiltro" label="Filtrar por">
-							<ion-select-option value="todas">Todas</ion-select-option>
-							<ion-select-option value="semana">Última semana</ion-select-option>
-							<ion-select-option value="mes">Último mes</ion-select-option>
-						</ion-select>
-					</ion-item>
+					<div class="contenido">
+						<!-- FILTRO  con IONIC, para seleccionar todas, ultima semana o mes-->
+						<div id="filtroSelect">
+						<ion-item>
+							<ion-select id="slcFiltro" label="Filtrar por">
+								<ion-select-option value="todas">Todas</ion-select-option>
+								<ion-select-option value="semana">Última semana</ion-select-option>
+								<ion-select-option value="mes">Último mes</ion-select-option>
+							</ion-select>
+						</ion-item>
+						</div>
 
-					<!-- CONTENEDOR DEL LISTADO -->
-					<div id="contenedorPeliculas" style=""></div>
+						<!-- CONTENEDOR DEL LISTADO -->
+						<div id="contenedorPeliculas"></div>
+					</div>
 				</ion-content>
+
+				
 			</ion-page>
 
 			<ion-page class="ion-page" id="page-estadistica">
@@ -282,8 +286,8 @@
 				</ion-header>
 
 				<ion-content>
-					<div class="ion-display-flex ion-justify-content-center" style="min-height: 100%">
-						<div style="width: 100%; max-width: 400px">
+					<div class="contenido  ion-display-flex ion-justify-content-center">
+						<div style="width: 100%;">
 							<!-- SON 2 CATEGORIAS(Espacios de información), OSEA TENGO Q MOSTRAR: -->
 							<!--1°Mostrar las categorías y su cantidad de películas registradas por el usuario -->
 
@@ -308,7 +312,7 @@
 				</ion-header>
 
 				<ion-content class="ion-padding">
-					<div class="ion-display-flex ion-justify-content-center" style="min-height: 100%">
+					<div class="contenido ion-display-flex ion-justify-content-center">
 						<div style="width: 100%; max-width: 400px">
 							<h2 class="ion-text-center">Usuarios por País</h2>
 							<div id="map" style="height: 300px"></div>
@@ -332,69 +336,114 @@
 		
 		<style>
 			ion-app {
-					
-				--ion-color-primary: #455a64 !important; 
-				--ion-color-primary-rgb: 69, 90, 100 !important;
-				--ion-color-primary-contrast: #ffffff !important;
-				--ion-color-primary-shade: #3d4f58 !important;
-				--ion-color-primary-tint: #586b74 !important;
-
-				--ion-color-success: #2e8b57 !important;
-				--ion-color-warning: #ffb300 !important;
-				--ion-background-color: #f4f5f7 !important;
-
-				--ion-background-color: #f4f5f7 !important;
-    		}
-
-    
-			ion-toolbar {
-				--background: var(--ion-color-primary) !important;
-				--color: var(--ion-color-primary-contrast) !important;
+			--ion-color-primary: #263238;
+			--ion-color-primary-contrast: #ffffff;
+			--ion-color-danger: #e50914;
+			--ion-background-color: #f1f3f6;
 			}
+
+
+			ion-toolbar {
+			--background: var(--ion-color-primary);
+			--color: #ffffff;
+			}
+
 
 			ion-content {
-				--padding-bottom: 150px !important;
+			--padding-start: 12px;
+			--padding-end: 12px;
+			--padding-bottom: 150px !important;
 			}
+
+			.contenido {
+				max-width: 640px;
+				margin: 0 auto;
+				width: 100%;
+				}
+
+			#filtroSelect {
+			background: #ffffff;
+			border-radius: 14px;
+			padding: 12px;
+			margin: 15px auto;
+			
+			border: 1px solid #e3e8ee;
+			box-shadow: 0 4px 10px rgba(0,0,0,0.04);
+			}
+
+			.calendario {
+				display: flex;
+ 				justify-content: center;
+			}
+
+			#btnAgregarPelicula {
+				--background: #e50914;
+				--color: #ffffff;
+				--border-radius: 12px;
+				font-weight: 700;
+				letter-spacing: 0.4px;
+				margin-top: 8px;
+			}
+
+			#btnAgregarPelicula:hover {
+				--background: #b20710;
+			}
+
+			ion-datetime {
+				width: 100%;
+				max-width: 320px;
+				border: 1px solid var(--ion-color-light-shade);
+				border-radius: 12px;
+				padding: 8px;
+				background: #ffffff;
+				}
+
 
 			ion-card {
-				background: #ffffff !important;
-				border: 1px solid #e0e6ed !important; 
-				border-radius: 12px !important;
-				box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02) !important;
-				margin: 15px  auto !important;
-				max-width: 640px !important;
+			background: #ffffff;
+			border-radius: 16px;
+			border: 1px solid #e3e8ee;
+			box-shadow: 0 6px 14px rgba(0,0,0,0.05);
+			margin: 16px auto;
+			
 			}
+
 
 			ion-card-title {
-				color: var(--ion-color-primary) !important; 
-				font-weight: bold !important;
+			color: #263238;
+			font-weight: 700;
+			font-size: 1.1rem;
 			}
 
-			ion-button {
-				--border-radius: 8px !important;
-    			font-weight: 600 !important;
+
+			ion-card-content p {
+			margin: 4px 0;
+			color: #5f6b73;
+			font-size: 0.9rem;
 			}
+
 
 			.eliminarPeli {
-				/* Por defecto lo ponemos naranja como pediste */
-				--background: #ffb300 !important;
-				--color: #000000 !important;
-				margin: 10px 0 !important;
+			--background: #e50914;
+			--color: #ffffff;
+			--border-radius: 12px;
+			font-weight: 700;
+			letter-spacing: 0.4px;
+			margin-top: 8px;
 			}
 
 			.eliminarPeli:hover {
-				--color: #e53935 !important; /* Un rojo muy suave solo al pasar el mouse */
-				--border-color: #e53935 !important;
-				--background: #ffb300 !important; 
+			--background: #b20710;
 			}
 
 
 			#map {
-				height: 350px;
-				margin: 10px;
-				border-radius: 15px;
-				border: 2px solid var(--ion-color-primary);
-				box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+			height: 350px;
+			margin: 10px auto;
+			border-radius: 16px;
+			border: 1px solid #e3e8ee;
+			box-shadow: 0 6px 14px rgba(0,0,0,0.05);
+			
 			}
 
 		</style>

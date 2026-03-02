@@ -576,6 +576,7 @@ async function mostrarMapa() {
 			if (!map) return; // Si se apreto un link antes de que termine, salimos.
 
 			let tarea = (async () => {
+				
 				let usuarios = await obtenerUsuariosPorPais(pais.id);
 
 				if (map) {
@@ -664,7 +665,7 @@ function ocultarPaginas() {
 function getHeaders() {
 	let token = localStorage.getItem("token");
 
-	// Enviamos solo application/json como metodo de seguridad.
+	// Enviamos solo application/json 
 	if (!token) {
 		return { "Content-Type": "application/json" };
 	}
