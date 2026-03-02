@@ -201,7 +201,7 @@
 				</ion-header>
 
 				<ion-content class="ion-padding">
-					<div class="ion-display-flex ion-justify-content-center" style="min-height: 100%">
+					<div class="ion-display-flex ion-justify-content-center" style="min-height: 100%; margin-bottom: 100px">
 						<div style="width: 100%; max-width: 400px">
 							<h2 class="ion-text-center">Nueva Película</h2>
 
@@ -335,63 +335,3 @@
 		</style>
 	</body>
 </html>
-
-
-<!-- 
-
-#######################
-
-REVISO MAS TARDE
-
-######################
-
-<ion-content fullscreen="true" class="ion-padding">
-
-  <div class="ion-display-flex ion-justify-content-center">
-    <div style="width: 100%; max-width: 400px">
-
-      <h2 class="ion-text-center">Nueva Película</h2>
-
-      <ion-item class="ion-margin-bottom">
-        <ion-select label="Categoría" label-placement="floating" fill="outline" id="slcCategoria"></ion-select>
-      </ion-item>
-
-      <ion-item class="ion-margin-bottom">
-        <ion-input
-          label="Nombre"
-          label-placement="floating"
-          fill="outline"
-          id="txtNombrePelicula"
-          type="text">
-        </ion-input>
-      </ion-item>
-
-      <ion-item class="ion-margin-bottom">
-        <ion-label>Fecha</ion-label>
-        <ion-datetime-button datetime="txtFecha"></ion-datetime-button>
-      </ion-item>
-
-      <ion-modal keep-contents-mounted="true">
-        <ion-datetime id="txtFecha" presentation="date"></ion-datetime>
-      </ion-modal>
-
-      <ion-item class="ion-margin-bottom">
-        <ion-textarea
-          label="Comentario"
-          label-placement="floating"
-          fill="outline"
-          id="txtComentario"
-          rows="3">
-        </ion-textarea>
-      </ion-item>
-
-      <ion-button id="btnAgregarPelicula" expand="block">
-        Guardar Película
-      </ion-button>
-
-    </div>
-  </div>
-
-</ion-content>
-
--->

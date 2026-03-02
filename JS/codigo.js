@@ -669,6 +669,3 @@ function getHeaders() {
 }
 //#endregion
 
-//#region Codigo Viejo Cambios de Funciones
-
-//#endregion
