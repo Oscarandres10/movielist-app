@@ -202,7 +202,7 @@
 				</ion-header>
 
 				<ion-content class="ion-padding">
-					<div class="ion-display-flex ion-justify-content-center" style="min-height: 100%; margin-bottom: 100px">
+					<div class="ion-display-flex ion-justify-content-center" style="min-height: 100%;">
 						<div style="width: 100%; max-width: 400px">
 							<h2 class="ion-text-center">Nueva Película</h2>
 
@@ -242,6 +242,7 @@
 						</div>
 					</div>
 				</ion-content>
+				
 			</ion-page>
 
 			<!-- PELICULA (LISTADO) -->
@@ -266,7 +267,7 @@
 					</ion-item>
 
 					<!-- CONTENEDOR DEL LISTADO -->
-					<div id="contenedorPeliculas" style="margin-bottom: 100px"></div>
+					<div id="contenedorPeliculas" style=""></div>
 				</ion-content>
 			</ion-page>
 
@@ -317,14 +318,14 @@
 			</ion-page>
 
 			<ion-footer style="display: block; bottom: 0; position: absolute; z-index: 999">
-    <ion-toolbar>
-        <p style="text-align: center; font-size: 11px; margin: 0">
-            -- TDMGenAI Obligatorio --
-            <br />
-            <br />Nicolas Coelho 353473 <br />Oscar Rodriguez 181371
-        </p>
-    </ion-toolbar>
-</ion-footer>
+				<ion-toolbar>
+					<p style="text-align: center; font-size: 11px; margin: 0">
+						-- TDMGenAI Obligatorio --
+						<br />
+						<br />Nicolas Coelho 353473 <br />Oscar Rodriguez 181371
+					</p>
+				</ion-toolbar>
+			</ion-footer>
 		</ion-app>
 		<ion-toast id="toast"></ion-toast>
 		<script src="JS/codigo.js"></script>
@@ -349,6 +350,10 @@
 			ion-toolbar {
 				--background: var(--ion-color-primary) !important;
 				--color: var(--ion-color-primary-contrast) !important;
+			}
+
+			ion-content {
+				--padding-bottom: 150px !important;
 			}
 
 			ion-card {
