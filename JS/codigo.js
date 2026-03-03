@@ -325,7 +325,7 @@ async function mostrarListado(peliculas) {
 		mostrarPelis.innerHTML = "<p>No hay películas para mostrar.</p>";
 	} else {
 		document.getElementById("totalPeliculas").innerText = peliculas.length;
-		
+
 		for (let p of peliculas) {
 			htmlCreado += `
             <ion-card>
@@ -420,7 +420,6 @@ function mostrarEmoji(codigo) {
 }
 
 // #endregion
-
 
 // #region Cargas
 
@@ -549,7 +548,6 @@ function cargarEstadisticas() {
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 //#region Mapa
 
-
 // America del Sur
 //Latitude: -15.0
 //Longitude: -60.0
@@ -576,7 +574,6 @@ async function mostrarMapa() {
 
 		for (let pais of data.paises) {
 			if (!map) return; // Si se apreto un link antes de que termine, salimos.
-
 
 			let tarea = (async () => {
 				if (!pais.id) {
@@ -671,7 +668,7 @@ function ocultarPaginas() {
 function getHeaders() {
 	let token = localStorage.getItem("token");
 
-	// Enviamos solo application/json 
+	// Enviamos solo application/json
 	if (!token) {
 		return { "Content-Type": "application/json" };
 	}
@@ -683,4 +680,3 @@ function getHeaders() {
 	};
 }
 //#endregion
-

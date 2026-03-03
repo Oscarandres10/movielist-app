@@ -21,7 +21,7 @@
 			integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
 			crossorigin=""
 		></script>
-		<script src="capacitor.js"></script> 
+		<script src="capacitor.js"></script>
 		<!-- Para crear Mapas interactivo -->
 		<title>Tus Movies</title>
 	</head>
@@ -43,7 +43,8 @@
 			<ion-menu content-id="main-content" id="menu">
 				<ion-header>
 					<ion-toolbar>
-						<ion-title>Proyecto MovieList</ion-title>
+						<ion-img src="MovieLogo2.png" alt="MovieList App Logo"></ion-img>
+						<!-- <ion-title>Proyecto MovieList</ion-title> -->
 					</ion-toolbar>
 				</ion-header>
 
@@ -89,32 +90,28 @@
 
 			<!-- MENU (HOME) -->
 			<ion-page class="ion-page" id="page-home">
-				<ion-header id="home-header">
-					<ion-toolbar>
+				<ion-header>
+					<ion-toolbar class="toolbar-custom">
 						<ion-buttons slot="start">
 							<ion-menu-button></ion-menu-button>
 						</ion-buttons>
+
 						<ion-title>Inicio</ion-title>
+
+						<ion-img class="logo" src="MovieLogo2.png"> </ion-img>
 					</ion-toolbar>
 				</ion-header>
 
 				<ion-content class="ion-padding">
-					<div style="height: 100%;display: flex;justify-content: center;align-items: center;flex-direction: column;">
-						<img src="MovieFondo.png"
-							style="width: 90%;max-width: 600px;border-radius: 16px;box-shadow: 0 8px 20px rgba(0,0,0,0.4);">
-						<h1 class="ion-text-center" style="margin-top: 20px;">Tu MovieList</h1>
-						<p class="ocultarLogout">Bienvenido <strong><span id="spanUsuario"></span></strong></p>
+					<div class="home-container">
+						<!-- LOGO pegado arriba -->
+						<ion-img src="movieBanner3.png" class="banner-home"> </ion-img>
+
+						<p class="ocultarLogout ion-text-center">
+							Bienvenido <strong><span id="spanUsuario"></span></strong>
+						</p>
 					</div>
 				</ion-content>
-				<!-- 
-				<ion-content class="ion-padding">
-					<div class="contenido ion-display-flex ion-justify-content-center">
-						<div style="width: 100%; max-width: 400px">
-							<h1 class="ion-text-center">Tu MovieList</h1>
-							<p class="ocultarLogout">Bienvenido <strong><span id="spanUsuario"></span></strong></p>
-						</div>
-					</div>
-				</ion-content> -->
 			</ion-page>
 
 			<!-- LOGIN -->
@@ -125,12 +122,13 @@
 							<ion-menu-button></ion-menu-button>
 						</ion-buttons>
 						<ion-title>Login</ion-title>
+						<ion-img class="logo" src="MovieLogo2.png"> </ion-img>
 					</ion-toolbar>
 				</ion-header>
 
 				<ion-content class="ion-padding">
 					<div class="contenido ion-display-flex ion-justify-content-center">
-						<div style="width: 100%;">
+						<div style="width: 100%">
 							<h2 class="ion-text-center">Login</h2>
 
 							<ion-list lines="none">
@@ -164,12 +162,13 @@
 							<ion-menu-button></ion-menu-button>
 						</ion-buttons>
 						<ion-title>Registro</ion-title>
+						<ion-img class="logo" src="MovieLogo2.png"> </ion-img>
 					</ion-toolbar>
 				</ion-header>
 
 				<ion-content class="ion-padding">
 					<div class="contenido ion-display-flex ion-justify-content-center">
-						<div style="width: 100%;">
+						<div style="width: 100%">
 							<h1 class="ion-text-center">Registro</h1>
 							<ion-input
 								label="Nombre de usuario"
@@ -207,49 +206,41 @@
 							<ion-menu-button></ion-menu-button>
 						</ion-buttons>
 						<ion-title>Agregar Película</ion-title>
+						<ion-img class="logo" src="MovieLogo2.png"> </ion-img>
 					</ion-toolbar>
 				</ion-header>
 
 				<ion-content class="ion-padding">
 					<div class="contenido">
-
 						<h2 class="ion-text-center">Nueva Película</h2>
 
 						<div class="ion-margin-bottom">
-						<ion-select label="Categoría" interface="action-sheet" label-placement="floating" fill="outline" id="slcCategoria"></ion-select>
+							<ion-select
+								label="Categoría"
+								interface="action-sheet"
+								label-placement="floating"
+								fill="outline"
+								id="slcCategoria"
+							></ion-select>
 						</div>
 
 						<div class="ion-margin-bottom">
-						<ion-input
-							label="Nombre"
-							label-placement="floating"
-							fill="outline"
-							id="txtNombrePelicula"
-							type="text">
-						</ion-input>
+							<ion-input label="Nombre" label-placement="floating" fill="outline" id="txtNombrePelicula" type="text">
+							</ion-input>
 						</div>
 
 						<div class="calendario ion-margin-bottom">
-						<ion-datetime id="txtFecha" presentation="date"></ion-datetime>
+							<ion-datetime id="txtFecha" presentation="date"></ion-datetime>
 						</div>
 
 						<div class="ion-margin-bottom">
-						<ion-textarea
-							label="Comentario"
-							label-placement="floating"
-							fill="outline"
-							id="txtComentario"
-							rows="3">
-						</ion-textarea>
+							<ion-textarea label="Comentario" label-placement="floating" fill="outline" id="txtComentario" rows="3">
+							</ion-textarea>
 						</div>
 
-						<ion-button id="btnAgregarPelicula" expand="block">
-						Guardar Película
-						</ion-button>
-
+						<ion-button id="btnAgregarPelicula" expand="block"> Guardar Película </ion-button>
 					</div>
-					</ion-content>
-				
+				</ion-content>
 			</ion-page>
 
 			<!-- PELICULA (LISTADO) -->
@@ -260,6 +251,7 @@
 							<ion-menu-button></ion-menu-button>
 						</ion-buttons>
 						<ion-title>Listado de Peliculas</ion-title>
+						<ion-img class="logo" src="MovieLogo2.png"> </ion-img>
 					</ion-toolbar>
 				</ion-header>
 
@@ -267,19 +259,18 @@
 					<div class="contenido">
 						<!-- FILTRO  con IONIC, para seleccionar todas, ultima semana o mes-->
 						<div id="filtroSelect">
-						<ion-item>
-							<ion-select id="slcFiltro" interface="action-sheet" label="Filtrar por">
-								<ion-select-option value="todas">Todas</ion-select-option>
-								<ion-select-option value="semana">Última semana</ion-select-option>
-								<ion-select-option value="mes">Último mes</ion-select-option>
-							</ion-select>
-						</ion-item>
+							<ion-item>
+								<ion-select id="slcFiltro" interface="action-sheet" label="Filtrar por">
+									<ion-select-option value="todas">Todas</ion-select-option>
+									<ion-select-option value="semana">Última semana</ion-select-option>
+									<ion-select-option value="mes">Último mes</ion-select-option>
+								</ion-select>
+							</ion-item>
 						</div>
 
-						
-						 <div class="resumen">
+						<div class="resumen">
 							<h2 class="resumenTitulo">Resumen</h2>
-							
+
 							<p class="pResumen">Total de Películas</p>
 							<p class="pResumenNumero" id="totalPeliculas">0</p>
 						</div>
@@ -287,8 +278,6 @@
 						<div id="contenedorPeliculas"></div>
 					</div>
 				</ion-content>
-
-				
 			</ion-page>
 
 			<ion-page class="ion-page" id="page-estadistica">
@@ -298,12 +287,13 @@
 							<ion-menu-button></ion-menu-button>
 						</ion-buttons>
 						<ion-title>Estadisticas</ion-title>
+						<ion-img class="logo" src="MovieLogo2.png"> </ion-img>
 					</ion-toolbar>
 				</ion-header>
 
 				<ion-content>
-					<div class="contenido  ion-display-flex ion-justify-content-center">
-						<div style="width: 100%;">
+					<div class="contenido ion-display-flex ion-justify-content-center">
+						<div style="width: 100%">
 							<!-- SON 2 CATEGORIAS(Espacios de información), OSEA TENGO Q MOSTRAR: -->
 							<!--1°Mostrar las categorías y su cantidad de películas registradas por el usuario -->
 
@@ -324,6 +314,7 @@
 							<ion-menu-button></ion-menu-button>
 						</ion-buttons>
 						<ion-title>Mapa de Usuarios</ion-title>
+						<ion-img class="logo" src="MovieLogo2.png"> </ion-img>
 					</ion-toolbar>
 				</ion-header>
 
@@ -349,47 +340,48 @@
 		</ion-app>
 		<ion-toast id="toast"></ion-toast>
 		<script src="JS/codigo.js"></script>
-		
+
 		<style>
 			ion-app {
-			--ion-color-primary: #263238;
-			--ion-color-primary-contrast: #ffffff;
-			--ion-color-danger: #e50914;
-			--ion-background-color: #f1f3f6;
+				--ion-color-primary: #263238;
+				--ion-color-primary-contrast: #ffffff;
+				--ion-color-danger: #e50914;
+				--ion-background-color: #f1f3f6; /* Color Blanco */
+				/* --ion-background-color: #000000; */ /* Color Oscuro */
 			}
-
 
 			ion-toolbar {
-			--background: var(--ion-color-primary);
-			--color: #ffffff;
+				--background: var(--ion-color-primary);
+				--color: #ffffff;
+				--min-height: 75px;
 			}
 
-
 			ion-content {
-			--padding-start: 12px;
-			--padding-end: 12px;
-			--padding-bottom: 150px !important;
+				--padding-top: 0px !important;
+				--padding-start: 12px;
+				--padding-end: 12px;
+				--padding-bottom: 150px !important;
 			}
 
 			.contenido {
 				max-width: 640px;
 				margin: 0 auto;
 				width: 100%;
-				}
+			}
 
 			#filtroSelect {
-			background: #ffffff;
-			border-radius: 14px;
-			padding: 12px;
-			margin: 15px auto;
-			
-			border: 1px solid #e3e8ee;
-			box-shadow: 0 4px 10px rgba(0,0,0,0.04);
+				background: #ffffff;
+				border-radius: 14px;
+				padding: 12px;
+				margin: 15px auto;
+
+				border: 1px solid #e3e8ee;
+				box-shadow: 0 4px 10px rgba(0, 0, 0, 0.04);
 			}
 
 			.calendario {
 				display: flex;
- 				justify-content: center;
+				justify-content: center;
 			}
 
 			#btnAgregarPelicula {
@@ -412,56 +404,48 @@
 				border-radius: 12px;
 				padding: 8px;
 				background: #ffffff;
-				}
-
+			}
 
 			ion-card {
-			background: #ffffff;
-			border-radius: 16px;
-			border: 1px solid #e3e8ee;
-			box-shadow: 0 6px 14px rgba(0,0,0,0.05);
-			margin: 16px auto;
-			
+				background: #ffffff;
+				border-radius: 16px;
+				border: 1px solid #e3e8ee;
+				box-shadow: 0 6px 14px rgba(0, 0, 0, 0.05);
+				margin: 16px auto;
 			}
-
 
 			ion-card-title {
-			color: #263238;
-			font-weight: 700;
-			font-size: 1.1rem;
+				color: #263238;
+				font-weight: 700;
+				font-size: 1.1rem;
 			}
-
 
 			ion-card-content p {
-			margin: 4px 0;
-			color: #5f6b73;
-			font-size: 0.9rem;
+				margin: 4px 0;
+				color: #5f6b73;
+				font-size: 0.9rem;
 			}
 
-
 			.eliminarPeli {
-			--background: #e50914;
-			--color: #ffffff;
-			--border-radius: 12px;
-			font-weight: 700;
-			letter-spacing: 0.4px;
-			margin-top: 8px;
+				--background: #e50914;
+				--color: #ffffff;
+				--border-radius: 12px;
+				font-weight: 700;
+				letter-spacing: 0.4px;
+				margin-top: 8px;
 			}
 
 			.eliminarPeli:hover {
-			--background: #b20710;
+				--background: #b20710;
 			}
-
 
 			#map {
-			height: 350px;
-			margin: 10px auto;
-			border-radius: 16px;
-			border: 1px solid #e3e8ee;
-			box-shadow: 0 6px 14px rgba(0,0,0,0.05);
-			
+				height: 350px;
+				margin: 10px auto;
+				border-radius: 16px;
+				border: 1px solid #e3e8ee;
+				box-shadow: 0 6px 14px rgba(0, 0, 0, 0.05);
 			}
-
 
 			.resumen {
 				max-width: 640px;
@@ -470,31 +454,61 @@
 				border-radius: 16px;
 				background: #ffffff;
 				border: 1px solid #e3e8ee;
-				box-shadow: 0 6px 14px rgba(0,0,0,0.05);
+				box-shadow: 0 6px 14px rgba(0, 0, 0, 0.05);
 				text-align: center;
-				}
+			}
 
-				.resumenTitulo {
-					text-align: left;
-					border-bottom: 2px solid #e3e8ee;
-					padding-bottom: 6px;
-					margin-bottom: 12px;
-					color: #263238;
-					}
+			.resumenTitulo {
+				text-align: left;
+				border-bottom: 2px solid #e3e8ee;
+				padding-bottom: 6px;
+				margin-bottom: 12px;
+				color: #263238;
+			}
 
-				.pResumen {
+			.pResumen {
 				font-size: 13px;
 				color: #8a97a8;
 				margin: 0;
 				letter-spacing: 0.3px;
-				}
+			}
 
-				.pResumenNumero {
+			.pResumenNumero {
 				font-size: 42px;
 				font-weight: 700;
 				color: #1f2d3d;
 				margin: 6px 0 0 0;
-				}
+			}
+
+			.logo {
+				position: absolute;
+				top: 50%;
+				left: 50%;
+				transform: translate(-50%, -50%);
+				height: 100px;
+				width: auto;
+				pointer-events: none;
+			}
+
+			.home-container {
+				display: flex;
+				flex-direction: column;
+				align-items: center;
+			}
+
+			.banner-home {
+				width: 90%;
+				max-width: 600px;
+			}
 		</style>
 	</body>
 </html>
+
+<!-- 
+
+Referencias para el diseño:
+
+Logo Fueron Creados por Chat GPT 
+
+Imagenes del Chat en Carpeta ChatGPT 
+-->
