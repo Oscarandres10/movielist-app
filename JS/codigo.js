@@ -425,17 +425,29 @@ function mostrarEmoji(codigo) {
 
 /*Funcion para cargar los Paises en el REGISTRO, para crear el select */
 async function cargarPaises() {
-	let response = await fetch(`${urlBase}/paises`);
-	let data = await response.json();
+	try {
+		let response = await fetch(`${urlBase}/paises`);
 
-	let select = document.querySelector("#slcPais");
-	select.innerHTML = "";
+		if (response.ok) {
+			let data = await response.json();
 
-	for (let p of data.paises) {
-		let option = document.createElement("ion-select-option");
-		option.value = p.id;
-		option.textContent = p.nombre;
-		select.appendChild(option);
+			let select = document.querySelector("#slcPais");
+			select.innerHTML = "";
+			if (data.paises.length === 0) {
+				select.innerHTML = "<option value='' disabled selected>No hay paises disponibles</option>";
+				return;
+			}
+			for (let p of data.paises) {
+				let option = document.createElement("ion-select-option");
+				option.value = p.id;
+				option.textContent = p.nombre;
+				select.appendChild(option);
+			}
+		} else {
+			mostrarMensaje("Error al cargar paises");
+		}
+	} catch (error) {
+		mostrarMensaje("Error de conexión");
 	}
 }
 
