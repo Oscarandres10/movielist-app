@@ -426,7 +426,9 @@ function mostrarEmoji(codigo) {
 /*Funcion para cargar los Paises en el REGISTRO, para crear el select */
 async function cargarPaises() {
 	try {
-		let response = await fetch(`${urlBase}/paises`);
+		let response = await fetch(`${urlBase}/paises`, {
+			method: "GET",
+		});
 
 		if (response.ok) {
 			let data = await response.json();
