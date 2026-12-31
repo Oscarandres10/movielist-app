@@ -6,6 +6,8 @@ A mobile application for tracking movies you've watched, built with Ionic Framew
 
 **MovieList** allows users to register and manage movies they have watched. It integrates an AI sentiment analysis API to evaluate user comments before registering a movie, and displays user distribution on an interactive world map.
 
+![MovieList App screenshot](Movielist-app-screenshot.jpg)
+
 ## ✨ Features
 
 - 📝 **Register / Login / Logout** with JWT token authentication
