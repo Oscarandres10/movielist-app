@@ -69,4 +69,4 @@ When adding a movie, the user writes a brief comment. This comment is sent to a 
 Built as a mandatory project for **Taller de Desarrollo Mobile y GenAI** at Universidad ORT Uruguay.
 
 - **Career:** Analista Programador
-- **Academic average:** 96%
+- **Academic average at the time:** 96%
